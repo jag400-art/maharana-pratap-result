@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>महाराणा प्रताप विद्यालय - निकाल प्रणाली</title>
+<style>
+:root {
+  --primary: #1a237e;
+  --primary-light: #3949ab;
+  --accent: #ffc107;
+  --success: #2e7d32;
+  --danger: #c62828;
+  --bg: #f0f2f8;
+  --card: #ffffff;
+  --border: #e0e4f0;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ===== LOGIN PAGE ===== */
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d1b6e 0%, #1a237e 40%, #283593 100%);
+  position: relative;
+  overflow: hidden;
+}
+#loginPage::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,193,7,0.12) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  border-radius: 50%;
+}
+#loginPage::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+  border-radius: 50%;
+}
+.login-box {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 1;
+}
+.login-logo { text-align: center; margin-bottom: 24px; }
+.login-logo .icon { font-size: 52px; }
+.login-logo h1 { font-size: 22px; color: var(--primary); font-weight: 800; margin: 8px 0 4px; }
+.login-logo p { font-size: 13px; color: var(--muted); }
+.tab-switch {
+  display: flex;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.tab-switch button {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.tab-switch button.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(26,35,126,0.4);
+}
+.form-group { margin-bottom: 18px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text); display: block; margin-bottom: 6px; }
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus { border-color: var(--primary-light); }
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 15px rgba(26,35,126,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,35,126,0.5); }
+.login-err {
+  background: #ffebee;
+  color: var(--danger);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 14px;
+  display: none;
+  border: 1px solid #ffcdd2;
+}
+.share-info {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  color: #2e7d32;
+  margin-bottom: 18px;
+  display: none;
+}
+
+/* ===== MAIN APP ===== */
+#mainApp { display: none; }
+
+.header {
+  background: linear-gradient(180deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 18px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  position: relative;
+}
+.header-actions {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.header .logo {
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 6px;
+  display: block;
+}
+.header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 2px 4px rgba(0,0,0,0.3);
+  margin-bottom: 2px;
+}
+.header p {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+.header-subtitle {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 4px 18px;
+  font-size: 13px;
+  display: inline-block;
+}
+.header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.user-badge {
+  background: rgba(255,255,255,0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.btn-share {
+  background: var(--accent);
+  color: #1a1a00;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.btn-share:hover { background: #ffca28; transform: translateY(-1px); }
+.btn-logout {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-logout:hover { background: rgba(255,255,255,0.25); }
+.btn-save-all {
+  background: #43a047;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-save-all:hover { background: #388e3c; }
+
+/* Tab Nav - Screenshot style */
+.tab-nav-wrap {
+  background: #1a237e;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.3) transparent;
+  border-bottom: none;
+}
+.tab-nav-wrap::-webkit-scrollbar { height: 4px; }
+.tab-nav-wrap::-webkit-scrollbar-track { background: #1a237e; }
+.tab-nav-wrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 2px; }
+
+.tab-nav {
+  display: inline-flex;
+  gap: 0;
+  padding: 0;
+  min-width: 100%;
+}
+.tab-btn {
+  background: #1e2d8a;
+  color: rgba(255,255,255,0.85);
+  border: none;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+.tab-btn:hover {
+  background: #2a3fa0;
+  color: white;
+}
+.tab-btn.active {
+  background: white;
+  color: #1a237e;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 #ffc107;
+}
+.tab-btn .tab-icon { font-size: 14px; }
+
+/* Content */
+.content { padding: 16px; }
+.tab-panel { display: none; animation: fadeIn 0.25s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+/* Card */
+.card { background: white; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 16px; }
+.card-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.card-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card-body { padding: 0; }
+.save-status {
+  font-size: 11px;
+  background: rgba(255,255,255,0.2);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.save-status.saved { background: rgba(76,175,80,0.4); }
+
+/* Table */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px; }
+thead tr { background: linear-gradient(135deg, #283593, #3949ab); color: white; }
+thead th {
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.15);
+  white-space: nowrap;
+  font-size: 12px;
+}
+tbody tr:nth-child(even) { background: #f5f7ff; }
+tbody tr:hover { background: #eef0fb; }
+tbody td {
+  padding: 5px 4px;
+  border: 1px solid #e0e4f0;
+  text-align: center;
+}
+tbody td:nth-child(2) { text-align: left; }
+.cr-num { color: var(--muted); font-weight: 600; font-size: 12px; width: 36px; }
+
+/* Editable inputs */
+.td-input {
+  width: 100%;
+  padding: 5px 6px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-family: inherit;
+  background: transparent;
+  transition: all 0.15s;
+  outline: none;
+  min-width: 60px;
+}
+.td-input:focus {
+  border-color: var(--primary-light);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(57,73,171,0.15);
+}
+.td-input.name-input { min-width: 130px; text-align: left; }
+.td-input.modified { background: #fffde7; border-color: #ffc107; }
+
+/* Grade/Result auto cells */
+.auto-cell { background: #f0f4ff; color: var(--primary); font-weight: 700; font-size: 12px; }
+.pass-cell { background: #e8f5e9; color: var(--success); font-weight: 700; font-size: 12px; }
+.fail-cell { background: #ffebee; color: var(--danger); font-weight: 700; font-size: 12px; }
+
+/* Stats bar */
+.stats-bar {
+  display: flex;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #f5f7ff;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stat-item { font-size: 13px; color: var(--primary); font-weight: 600; }
+.stat-item span { color: var(--muted); font-weight: 400; }
+
+/* Share Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  display: none;
+}
+.modal {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.modal h3 { color: var(--primary); font-size: 18px; margin-bottom: 6px; }
+.modal p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.share-link-box {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 12px;
+  word-break: break-all;
+  margin-bottom: 16px;
+  font-family: monospace;
+  color: var(--primary);
+}
+.btn-copy {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+.btn-copy:hover { background: var(--primary-light); }
+.btn-close-modal {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.copy-success { color: var(--success); font-size: 13px; text-align: center; margin-top: 8px; display: none; font-weight: 600; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1a237e;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  z-index: 999;
+  transform: translateY(80px);
+  transition: transform 0.3s ease;
+}
+.toast.show { transform: translateY(0); }
+.toast.green { background: #2e7d32; }
+
+/* Home stats */
+.home-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 14px; margin-bottom: 18px; }
+.hs-card { background: white; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.07); border-top: 4px solid; }
+.hs-card:nth-child(1) { border-color: #3949ab; }
+.hs-card:nth-child(2) { border-color: #43a047; }
+.hs-card:nth-child(3) { border-color: #e53935; }
+.hs-card:nth-child(4) { border-color: #fb8c00; }
+.hs-num { font-size: 28px; font-weight: 800; color: var(--text); }
+.hs-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* Readonly mode */
+.readonly-badge {
+  background: #ff6f00;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.help-section { background: #fff8e1; border-left: 4px solid #ffc107; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+.help-section h4 { color: #f57f17; margin-bottom: 6px; }
+.help-section p { font-size: 13px; color: #555; line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .header { padding: 14px 12px 12px; }
+  .header h1 { font-size: 18px; }
+  .header-actions { position: static; transform: none; margin-top: 10px; justify-content: center; }
+  .content { padding: 10px; }
+  .login-box { padding: 28px 22px; }
+}
+@media (max-width: 900px) {
+  .header-actions { position: static; transform: none; margin-top: 10px; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="icon">🏫</div>
+      <h1>महाराणा प्रताप विद्यालय</h1>
+      <p>इ. ९ वी वार्षिक निकाल प्रणाली २०१९-२०</p>
+    </div>
+
+    <div class="tab-switch">
+      <button class="active" onclick="switchLoginTab('admin')">🔐 Admin Login</button>
+      <button onclick="switchLoginTab('editor')">✏️ Editor Login</button>
+    </div>
+
+    <div id="adminLoginForm">
+      <div class="form-group">
+        <label>👤 Username</label>
+        <input type="text" id="adminUser" placeholder="admin username टाका" />
+      </div>
+      <div class="form-group">
+        <label>🔑 Password</label>
+        <input type="password" id="adminPass" placeholder="password टाका" />
+      </div>
+      <button class="btn-login" onclick="doAdminLogin()">🚀 Admin म्हणून Login करा</button>
+      <div class="login-err" id="adminErr">❌ चुकीचे Username किंवा Password!</div>
+      <div style="margin-top:14px; background:#e8f4fd; border-radius:8px; padding:10px; font-size:12px; color:#1565c0;">
+        <strong>Default Admin Credentials:</strong><br>
+        Username: <strong>admin</strong> | Password: <strong>maharana2024</strong>
+      </div>
+    </div>
+
+    <div id="editorLoginForm" style="display:none;">
+      <div class="share-info" id="shareInfo">
+        📌 तुम्हाला शेअर केलेल्या Editor Code ने login करा.
+      </div>
+      <div class="form-group">
+        <label>🔑 Editor Code</label>
+        <input type="text" id="editorCode" placeholder="Editor code टाका (उदा: EDIT-1234)" />
+      </div>
+      <div class="form-group">
+        <label>👤 तुमचे नाव</label>
+        <input type="text" id="editorName" placeholder="तुमचे नाव टाका" />
+      </div>
+      <button class="btn-login" onclick="doEditorLogin()">✏️ Editor म्हणून Login करा</button>
+      <div class="login-err" id="editorErr">❌ चुकीचा Editor Code!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="mainApp">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-actions">
+      <div class="user-badge" id="userBadge">👤 Admin</div>
+      <button class="btn-save-all" onclick="saveAllData()" id="saveBtn">💾 Save</button>
+      <button class="btn-share" onclick="openShareModal()" id="shareBtn" style="display:none;">📤 Share/Import</button>
+      <button onclick="editorExport()" id="editorExportBtn" style="display:none;padding:6px 12px;background:#ff6f00;color:white;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">📥 Export & पाठवा</button>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+    <span class="logo">🏫</span>
+    <h1>महाराणा प्रताप विद्यालय</h1>
+    <p>बृहन्मुंबई महानगरपालिका – शिक्षण खाते</p>
+    <span class="header-subtitle">📚 इ. ९ वी वार्षिक निकाल सॉफ्टवेअर २०१९ - २०</span>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-nav-wrap">
+    <div class="tab-nav" id="tabNav">
+      <button class="tab-btn active" onclick="showTab('home',this)"><span class="tab-icon">🏠</span> Home</button>
+      <button class="tab-btn" onclick="showTab('vidyarthi',this)"><span class="tab-icon">👨‍🎓</span> विद्यार्थी माहिती</button>
+      <button class="tab-btn" onclick="showTab('prathamBhasha',this)"><span class="tab-icon">📖</span> प्रथम भाषा</button>
+      <button class="tab-btn" onclick="showTab('dvitiyBhasha',this)"><span class="tab-icon">📖</span> द्वितीय भाषा</button>
+      <button class="tab-btn" onclick="showTab('tritiyBhasha',this)"><span class="tab-icon">📖</span> तृतीय भाषा</button>
+      <button class="tab-btn" onclick="showTab('bijganit1',this)"><span class="tab-icon">🔢</span> बीजगणित-१</button>
+      <button class="tab-btn" onclick="showTab('bhumiiti2',this)"><span class="tab-icon">📐</span> भूमिती-२</button>
+      <button class="tab-btn" onclick="showTab('vigyan1',this)"><span class="tab-icon">🔬</span> विज्ञान-१</button>
+      <button class="tab-btn" onclick="showTab('vigyan2',this)"><span class="tab-icon">🔬</span> विज्ञान-२</button>
+      <button class="tab-btn" onclick="showTab('etihasrajya',this)"><span class="tab-icon">📜</span> इतिहास-राज्यशास्त्र</button>
+      <button class="tab-btn" onclick="showTab('bhugol',this)"><span class="tab-icon">🌍</span> भुगोल</button>
+      <button class="tab-btn" onclick="showTab('help',this)"><span class="tab-icon">❓</span> HELP</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HOME -->
+    <div id="home" class="tab-panel active">
+      <div class="home-stats">
+        <div class="hs-card"><div class="hs-num" id="statTotal">0</div><div class="hs-label">एकूण विद्यार्थी</div></div>
+        <div class="hs-card"><div class="hs-num" id="statPass">0</div><div class="hs-label">उत्तीर्ण</div></div>
+        <div class="hs-card"><div class="hs-num" id="statFail">0</div><div class="hs-label">अनुत्तीर्ण</div></div>
+        <div class="hs-card"><div class="hs-num" id="statPct">0%</div><div class="hs-label">उत्तीर्ण %</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">🏫 शाळेची माहिती</div>
+        <div class="card-body" style="padding:20px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div style="background:#f5f7ff;border-left:4px solid var(--primary);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">शाळेचे नाव</div>
+              <div style="font-weight:700;color:var(--primary);margin-top:3px;">महाराणा प्रताप विद्यालय</div>
+            </div>
+            <div style="background:#f5f7ff;border-left:4px solid var(--primary);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">शैक्षणिक वर्ष</div>
+              <div style="font-weight:700;color:var(--primary);margin-top:3px;">२०१९ - २०२०</div>
+            </div>
+            <div style="background:#f5f7ff;border-left:4px solid var(--primary);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">इयत्ता</div>
+              <div style="font-weight:700;color:var(--primary);margin-top:3px;">९ वी</div>
+            </div>
+            <div style="background:#f5f7ff;border-left:4px solid var(--primary);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">एकूण जागा</div>
+              <div style="font-weight:700;color:var(--primary);margin-top:3px;">६० विद्यार्थी प्रति Tab</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">📊 निकाल सारांश (Live)</div>
+        <div class="card-body">
+          <div class="tbl-wrap">
+            <table id="homeResultTable">
+              <thead>
+                <tr>
+                  <th>अ.क्र.</th>
+                  <th>विद्यार्थ्याचे नाव</th>
+                  <th>प्रथम भाषा /१००</th>
+                  <th>द्वितीय भाषा /१००</th>
+                  <th>तृतिय भाषा /१००</th>
+                  <th>गणित /१००</th>
+                  <th>विज्ञान /१००</th>
+                  <th>समाजशास्त्र /१००</th>
+                  <th>स्व विकास</th>
+                  <th>संरक्षण</th>
+                  <th>आ व शा</th>
+                  <th>एकूण /६००</th>
+                  <th>टक्के %</th>
+                  <th>अभिप्राय</th>
+                </tr>
+              </thead>
+              <tbody id="homeResultBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDYARTHI MAHITI -->
+    <div id="vidyarthi" class="tab-panel"></div>
+
+    <!-- SUBJECT TABS -->
+    <div id="prathamBhasha" class="tab-panel"></div>
+    <div id="dvitiyBhasha" class="tab-panel"></div>
+    <div id="tritiyBhasha" class="tab-panel"></div>
+    <div id="bijganit1" class="tab-panel"></div>
+    <div id="bhumiiti2" class="tab-panel"></div>
+    <div id="vigyan1" class="tab-panel"></div>
+    <div id="vigyan2" class="tab-panel"></div>
+
+    <div id="etihasrajya" class="tab-panel"></div>
+    <div id="bhugol" class="tab-panel"></div>
+    <!-- NIKAAL -->
+    <div id="nikaal" class="tab-panel">
+      <div class="card">
+        <div class="card-header">🏆 अंतिम निकाल पत्रक - महाराणा प्रताप विद्यालय</div>
+        <div class="card-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>अ.क्र.</th>
+                  <th>विद्यार्थ्याचे नाव</th>
+                  <th>प्रथम भाषा /१००</th>
+                  <th>द्वितीय भाषा /१००</th>
+                  <th>तृतिय भाषा /१००</th>
+                  <th>गणित /१००</th>
+                  <th>विज्ञान /१००</th>
+                  <th>समाजशास्त्र /१००</th>
+                  <th>स्व विकास</th>
+                  <th>संरक्षण</th>
+                  <th>आ व शा</th>
+                  <th>एकूण /६००</th>
+                  <th>टक्के %</th>
+                  <th>अभिप्राय</th>
+                  <th>GRADE</th>
+                </tr>
+              </thead>
+              <tbody id="nikaalBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HELP -->
+    <div id="help" class="tab-panel">
+      <div class="card">
+        <div class="card-header">❓ सूचना व मदत</div>
+        <div class="card-body" style="padding:20px;">
+          <div class="help-section" style="margin-bottom:12px;">
+            <h4>📌 Admin साठी सूचना</h4>
+            <p>• Admin login केल्यानंतर सर्व tabs मध्ये माहिती Edit करता येईल.<br>
+            • 💾 "सर्व Save करा" button दाबल्यावर सर्व data browser मध्ये save होतो.<br>
+            • 🔗 "Share Link" बटण दाबून Editor ला link share करा.<br>
+            • Editor ने केलेले सर्व बदल Admin ला दिसतात.<br>
+            • प्रत्येक tab मध्ये ६० विद्यार्थ्यांची माहिती भरता येते.</p>
+          </div>
+          <div class="help-section" style="margin-bottom:12px;">
+            <h4>✏️ Editor साठी सूचना</h4>
+            <p>• Admin ने Share केलेला Editor Code वापरून login करा.<br>
+            • तुम्ही data edit केल्यावर Admin ला आपोआप दिसेल.<br>
+            • सर्व बदल save करण्यासाठी 💾 "सर्व Save करा" बटण दाबा.<br>
+            • तुमचे नाव "Last Edited by" मध्ये दिसेल.</p>
+          </div>
+          <div class="help-section">
+            <h4>🔢 Grading System</h4>
+            <p>• <strong>A Grade:</strong> ७५% वर | <strong>B Grade:</strong> ६०-७५% | <strong>C Grade:</strong> ५०-६०% | <strong>D Grade:</strong> ३५-५०% | <strong>E Grade:</strong> ३५% खाली<br>
+            • स्व विकास, संरक्षण, आ व शा हे Grade मध्ये मोजले जातात (अ/ब/क/ड)<br>
+            • पास होण्यासाठी प्रत्येक विषयात किमान ३५% आवश्यक</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal" style="max-width:520px;">
+    <h3>📤 Data Share करा</h3>
+    <div style="background:#fff3e0;border:2px solid #ffb74d;border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;">
+      ⚠️ <strong>महत्त्वाचे:</strong> हे software offline (HTML file) आहे.<br>
+      त्यामुळे data share करण्यासाठी <strong>Data File Export/Import</strong> करा.
+    </div>
+    
+    <div style="margin-bottom:14px;">
+      <strong style="font-size:14px;color:var(--primary);">📋 Editor Code:</strong>
+      <div style="background:#e8f5e9;border:2px solid #a5d6a7;border-radius:8px;padding:10px;margin-top:6px;font-size:22px;font-weight:800;color:#2e7d32;text-align:center;letter-spacing:4px;" id="editorCodeDisplay">EDIT-9988</div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:10px;">
+      <button onclick="exportData()" style="flex:1;padding:12px;background:#1a237e;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">
+        📥 Data Export करा<br><small style="font-weight:400;opacity:0.8;">(JSON file download होईल)</small>
+      </button>
+      <button onclick="document.getElementById('importFileInput').click()" style="flex:1;padding:12px;background:#2e7d32;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">
+        📤 Data Import करा<br><small style="font-weight:400;opacity:0.8;">(Editor ने पाठवलेली file)</small>
+      </button>
+    </div>
+    <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importData(this)">
+    <div id="importMsg" style="display:none;background:#e8f5e9;padding:8px;border-radius:6px;font-size:13px;color:#2e7d32;margin-bottom:8px;"></div>
+
+    <div style="background:#f5f7ff;border-radius:8px;padding:10px;font-size:12px;color:#555;margin-bottom:10px;">
+      <strong>📋 वापरण्याचे Steps:</strong><br>
+      <strong>Admin:</strong> १. "Data Export" दाबा → JSON file download होईल → Editor ला WhatsApp/Email ने पाठवा<br>
+      <strong>Editor:</strong> २. HTML file उघडा → Editor Code टाका → "Data Import" दाबा → JSON file निवडा → गुण भरा → परत Export करा<br>
+      <strong>Admin:</strong> ३. Editor ने पाठवलेली JSON file Import करा
+    </div>
+
+    <button class="btn-close-modal" onclick="closeShareModal()">✖ बंद करा</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ Data Saved!</div>
+
+<script>
+// ========== CONFIG ==========
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'maharana2024';
+const EDITOR_CODE = 'EDIT-9988'; // Fixed editor code
+const STORAGE_KEY = 'mps_school_data_v3';
+const NUM_STUDENTS = 60;
+
+let currentUser = null;
+let isAdmin = false;
+let schoolData = {};
+
+// ========== INIT ==========
+window.addEventListener('load', () => {
+  // Check URL for editor mode
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'editor') {
+    switchLoginTab('editor');
+    document.getElementById('shareInfo').style.display = 'block';
+  }
+  // Pre-load data in background (for faster login)
+  try { loadData(); } catch(e) {}
+  updateHomeStats();
+});
+
+// ========== DATA ==========
+function getDefaultStudents() {
+  return Array.from({length: NUM_STUDENTS}, (_, i) => ({
+    num: i + 1,
+    name: '',
+    aiName: '',
+    gr: '',
+    varg: '9 th',
+    tukdi: 'A',
+    madhyam: 'English',
+
+    // प्रथम भाषा: todi_shravan, todi_bhashan, swadhyay1, swadhyay2, lekhi, antargat → each satra
+    p1_t_sh_s1:'', p1_t_bh_s1:'', p1_sw1_s1:'', p1_sw2_s1:'', p1_lekhi_s1:'', p1_ant_s1:'',
+    p1_t_sh_s2:'', p1_t_bh_s2:'', p1_sw1_s2:'', p1_sw2_s2:'', p1_lekhi_s2:'', p1_ant_s2:'',
+
+    // द्वितीय भाषा
+    p2_t_sh_s1:'', p2_t_bh_s1:'', p2_sw1_s1:'', p2_sw2_s1:'', p2_lekhi_s1:'', p2_ant_s1:'',
+    p2_t_sh_s2:'', p2_t_bh_s2:'', p2_sw1_s2:'', p2_sw2_s2:'', p2_lekhi_s2:'', p2_ant_s2:'',
+
+    // तृतीय भाषा
+    p3_t_sh_s1:'', p3_t_bh_s1:'', p3_sw1_s1:'', p3_sw2_s1:'', p3_lekhi_s1:'', p3_ant_s1:'',
+    p3_t_sh_s2:'', p3_t_bh_s2:'', p3_sw1_s2:'', p3_sw2_s2:'', p3_lekhi_s2:'', p3_ant_s2:'',
+
+    // बीजगणित-१
+    bij1_gruh_s1:'', bij1_pra_s1:'', bij1_lek_s1:'', bij1_ant_s1:'',
+    bij1_gruh_s2:'', bij1_pra_s2:'', bij1_lek_s2:'', bij1_ant_s2:'',
+
+    // भूमिती-२
+    bhu2_gruh_s1:'', bhu2_pra_s1:'', bhu2_lek_s1:'', bhu2_ant_s1:'',
+    bhu2_gruh_s2:'', bhu2_pra_s2:'', bhu2_lek_s2:'', bhu2_ant_s2:'',
+
+    // विज्ञान-१
+    vig1_pratya_s1:'', vig1_pra_s1:'', vig1_nond_s1:'', vig1_lek_s1:'', vig1_ant_s1:'',
+    vig1_pratya_s2:'', vig1_pra_s2:'', vig1_nond_s2:'', vig1_lek_s2:'', vig1_ant_s2:'',
+
+    // विज्ञान-२
+    vig2_pratya_s1:'', vig2_pra_s1:'', vig2_nond_s1:'', vig2_lek_s1:'', vig2_ant_s1:'',
+    vig2_pratya_s2:'', vig2_pra_s2:'', vig2_nond_s2:'', vig2_lek_s2:'', vig2_ant_s2:'',
+
+    // इतिहास-राज्यशास्त्र
+    et_gruh_s1:'', et_bahu_s1:'', et_rup_s1:'', et_lek_s1:'', et_ant_s1:'',
+    et_gruh_s2:'', et_bahu_s2:'', et_rup_s2:'', et_lek_s2:'', et_ant_s2:'',
+
+    // भुगोल
+    bh_gruh_s1:'', bh_bahu_s1:'', bh_rup_s1:'', bh_lek_s1:'', bh_ant_s1:'',
+    bh_gruh_s2:'', bh_bahu_s2:'', bh_rup_s2:'', bh_lek_s2:'', bh_ant_s2:'',
+
+    // विज्ञान: bhag1 (pratya, nondvahi, upkram, lekhi), bhag2 same – each satra
+    v1_pratya_s1:'', v1_nond_s1:'', v1_upkr_s1:'', v1_lekhi_s1:'',
+    v2_pratya_s1:'', v2_nond_s1:'', v2_upkr_s1:'', v2_lekhi_s1:'',
+    v1_pratya_s2:'', v1_nond_s2:'', v1_upkr_s2:'', v1_lekhi_s2:'',
+    v2_pratya_s2:'', v2_nond_s2:'', v2_upkr_s2:'', v2_lekhi_s2:'',
+
+    // सामाजिक शास्त्र: itihas+rashtra (gruh, pra, lekhi), bhugol (gruh, pra, lekhi) – each satra
+    ss_ir_gruh_s1:'', ss_ir_pra_s1:'', ss_ir_lekhi_s1:'',
+    ss_bh_gruh_s1:'', ss_bh_pra_s1:'', ss_bh_lekhi_s1:'',
+    ss_ir_gruh_s2:'', ss_ir_pra_s2:'', ss_ir_lekhi_s2:'',
+    ss_bh_gruh_s2:'', ss_bh_pra_s2:'', ss_bh_lekhi_s2:'',
+
+    // स्व विकास (grade)
+    svk_grade_s1:'', svk_grade_s2:'',
+
+    // संरक्षणशास्त्र: lekhi/pratya, upkram – each satra
+    sn_lekhi_s1:'', sn_upkr_s1:'',
+    sn_lekhi_s2:'', sn_upkr_s2:'',
+
+    // आ व शा: 5 tests each satra
+    av_t1_s1:'', av_t2_s1:'', av_t3_s1:'', av_t4_s1:'', av_t5_s1:'',
+    av_t1_s2:'', av_t2_s2:'', av_t3_s2:'', av_t4_s2:'', av_t5_s2:'',
+
+    lastEdit: ''
+  }));
+}
+
+// ========== DATA - localStorage ==========
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      schoolData = JSON.parse(raw);
+    } else {
+      schoolData = { students: getDefaultStudents() };
+      saveData();
+    }
+  } catch(e) {
+    schoolData = { students: getDefaultStudents() };
+  }
+  // Ensure 60 students
+  while (schoolData.students.length < NUM_STUDENTS) {
+    const i = schoolData.students.length;
+    schoolData.students.push({ ...getDefaultStudents()[0], num: i + 1 });
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(schoolData));
+  } catch(e) {}
+}
+
+
+
+function collectFormData() {
+  document.querySelectorAll('input[data-stu], select[data-stu]').forEach(inp => {
+    const idx = parseInt(inp.dataset.stu);
+    const field = inp.dataset.field;
+    if (schoolData.students[idx]) {
+      schoolData.students[idx][field] = inp.value;
+      if (currentUser) schoolData.students[idx].lastEdit = currentUser;
+    }
+  });
+}
+
+function saveAllData() {
+  collectFormData();
+  saveData();
+  updateHomeStats();
+  updateNikaalTable();
+  showToast('💾 सर्व Data Save झाला!', 'green');
+  document.querySelectorAll('.save-status').forEach(el => {
+    el.textContent = '✅ Saved';
+    el.className = 'save-status saved';
+  });
+}
+
+// ========== LOGIN ==========
+function switchLoginTab(tab) {
+  document.getElementById('adminLoginForm').style.display = tab === 'admin' ? 'block' : 'none';
+  document.getElementById('editorLoginForm').style.display = tab === 'editor' ? 'block' : 'none';
+  document.querySelectorAll('.tab-switch button').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && tab === 'admin') || (i === 1 && tab === 'editor'));
+  });
+}
+
+function doAdminLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    currentUser = 'Admin';
+    isAdmin = true;
+    enterApp();
+  } else {
+    document.getElementById('adminErr').style.display = 'block';
+  }
+}
+
+function doEditorLogin() {
+  const code = document.getElementById('editorCode').value.trim().toUpperCase();
+  const name = document.getElementById('editorName').value.trim();
+  if (code === EDITOR_CODE) {
+    currentUser = name || 'Editor';
+    isAdmin = false;
+    enterApp();
+  } else {
+    document.getElementById('editorErr').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  currentUser = null;
+  isAdmin = false;
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+}
+
+function enterApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('mainApp').style.display = 'block';
+  document.getElementById('userBadge').textContent = (isAdmin ? '👑 ' : '✏️ ') + currentUser;
+  if (isAdmin) {
+    document.getElementById('shareBtn').style.display = 'flex';
+    if(document.getElementById('editorExportBtn')) document.getElementById('editorExportBtn').style.display = 'none';
+  } else {
+    document.getElementById('shareBtn').style.display = 'none';
+    if(document.getElementById('editorExportBtn')) document.getElementById('editorExportBtn').style.display = 'flex';
+  }
+  loadData();
+  buildAllTabs();
+  updateHomeStats();
+  updateNikaalTable();
+  showToast('✅ Login यशस्वी!', 'green');
+}
+
+// ========== TAB SYSTEM ==========
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  // Rebuild the tab being switched to (ensures fresh calculated values)
+  rebuildTabById(id);
+}
+
+// ========== BUILD TABS ==========
+function buildAllTabs() {
+  buildVidyarthiTab();
+  buildBhashaTab('prathamBhasha', 'प्रथम भाषा', 'p1');
+  buildBhashaTab('dvitiyBhasha', 'द्वितीय भाषा', 'p2');
+  buildBhashaTab('tritiyBhasha', 'तृतीय भाषा', 'p3');
+  buildBijganit1Tab();
+  buildBhumiiti2Tab();
+  buildVigyan1Tab();
+  buildVigyan2Tab();
+  buildEtihasRajyaTab();
+  buildBhugolTab();
+  updateHomeStats();
+  setTimeout(() => {
+    for (let i = 0; i < NUM_STUDENTS; i++) recalcRow(i, null);
+    updateHomeStats();
+  }, 50);
+}
+
+function n(v){ return (v===''||v===undefined||v===null||isNaN(v)) ? 0 : (parseInt(v)||0); }
+function disp(v){ return v===''||v===undefined||v===null ? '-' : (parseInt(v)||0); }
+function anyFilled(...vals){ return vals.some(v => v!==''&&v!==undefined&&v!==null&&v!=='0'&&String(v).trim()!==''); }
+function makeInput(idx, field, val, cls='') {
+  return `<input class="td-input ${cls}" data-stu="${idx}" data-field="${field}" value="${escHtml(val)}" oninput="onInputChange(this)" placeholder="-">`;
+}
+function makeSelect(idx, field, val, opts) {
+  return `<select class="td-input" data-stu="${idx}" data-field="${field}" onchange="onInputChange(this)">
+    <option value="">-</option>${opts.map(o=>`<option value="${o}"${val===o?' selected':''}>${o}</option>`).join('')}
+  </select>`;
+}
+function escHtml(v) {
+  return String(v||'').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function onInputChange(inp) {
+  inp.classList.add('modified');
+  const idx = parseInt(inp.dataset.stu);
+  const field = inp.dataset.field;
+  if (schoolData.students[idx]) {
+    schoolData.students[idx][field] = inp.value;
+    schoolData.students[idx].lastEdit = currentUser;
+  }
+  // Update auto-cells in this row directly using closest tr
+  updateRowCells(inp, idx);
+  // Summary update
+  setTimeout(() => {
+    updateHomeStats();
+    updateNikaalTable();
+
+  }, 100);
+}
+
+// Direct row update - reads inputs from DOM, updates auto-cells in same row
+function updateRowCells(anyInp, idx) {
+  const s = schoolData.students[idx];
+  if (!s) return;
+
+  // Helper: set auto-cell by id OR by finding it in any row with data-stu matching
+  const setId = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  // ---- BIJGANIT-1 ----
+  {
+    const hb = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const ba1=['bij1_gruh_s1','bij1_pra_s1','bij1_lek_s1','bij1_ant_s1'].some(hb);
+    const ba2=['bij1_gruh_s2','bij1_pra_s2','bij1_lek_s2','bij1_ant_s2'].some(hb);
+    const bamu1=n(s.bij1_gruh_s1)+n(s.bij1_pra_s1), bea=n(s.bij1_lek_s1)+n(s.bij1_ant_s1);
+    const bamu2=n(s.bij1_gruh_s2)+n(s.bij1_pra_s2), beb=n(s.bij1_lek_s2)+n(s.bij1_ant_s2);
+    const bvar=(ba1?bea:0)+(ba2?beb:0), bsar=Math.round(bvar/2);
+    const bAny=ba1||ba2, bPass=bAny&&bsar>=35;
+    const bD=(v,a)=>a?v:'–';
+    setId(`bij1_amu1_${idx}`,bD(bamu1,ba1)); setId(`bij1_ea_${idx}`,bD(bea,ba1));
+    setId(`bij1_amu2_${idx}`,bD(bamu2,ba2)); setId(`bij1_eb_${idx}`,bD(beb,ba2));
+    setId(`bij1_var_${idx}`,bAny?bvar:'–'); setId(`bij1_sar_${idx}`,bAny?bsar:'–');
+    const bsr=document.getElementById(`bij1_shr_${idx}`);
+    if(bsr){bsr.textContent=bAny?(bPass?'उत्तीर्ण':'अनुत्तीर्ण'):'–';bsr.style.background=bAny?(bPass?'#c8e6c9':'#ffcdd2'):'#f5f5f5';bsr.style.color=bAny?(bPass?'#1b5e20':'#c62828'):'#999';}
+  }
+  // ---- BHUMIITI-2 ----
+  {
+    const hb2 = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const bb1=['bhu2_gruh_s1','bhu2_pra_s1','bhu2_lek_s1','bhu2_ant_s1'].some(hb2);
+    const bb2=['bhu2_gruh_s2','bhu2_pra_s2','bhu2_lek_s2','bhu2_ant_s2'].some(hb2);
+    const bamu1b=n(s.bhu2_gruh_s1)+n(s.bhu2_pra_s1), beab=n(s.bhu2_lek_s1)+n(s.bhu2_ant_s1);
+    const bamu2b=n(s.bhu2_gruh_s2)+n(s.bhu2_pra_s2), bebb=n(s.bhu2_lek_s2)+n(s.bhu2_ant_s2);
+    const bhu2_ab=(bb1?beab:0)+(bb2?bebb:0);
+    const bAnyb=bb1||bb2;
+    const bj1u=['bij1_gruh_s1','bij1_pra_s1','bij1_lek_s1','bij1_ant_s1'].some(hb2);
+    const bj2u=['bij1_gruh_s2','bij1_pra_s2','bij1_lek_s2','bij1_ant_s2'].some(hb2);
+    const bij1_eab=n(s.bij1_lek_s1)+n(s.bij1_ant_s1), bij1_ebb=n(s.bij1_lek_s2)+n(s.bij1_ant_s2);
+    const bij1_ab2=(bj1u?bij1_eab:0)+(bj2u?bij1_ebb:0);
+    const bAllb=bAnyb||(bj1u||bj2u);
+    const bcomb=bij1_ab2+bhu2_ab, bsarb=Math.round(bcomb/2);
+    const bPassb=bAllb&&bsarb>=35;
+    const bDb=(v,a)=>a?v:'–';
+    setId(`bhu2_amu1_${idx}`,bDb(bamu1b,bb1)); setId(`bhu2_ea_${idx}`,bDb(beab,bb1));
+    setId(`bhu2_amu2_${idx}`,bDb(bamu2b,bb2)); setId(`bhu2_eb_${idx}`,bDb(bebb,bb2));
+    setId(`bhu2_ab_${idx}`,bAnyb?bhu2_ab:'–');
+    setId(`bhu2_comb_${idx}`,bAllb?bcomb:'–');
+    setId(`bhu2_sar_${idx}`,bAllb?bsarb:'–');
+    const bsr2=document.getElementById(`bhu2_shr_${idx}`);
+    if(bsr2){bsr2.textContent=bAllb?(bPassb?'उत्तीर्ण':'अनुत्तीर्ण'):'–';bsr2.style.background=bAllb?(bPassb?'#c8e6c9':'#ffcdd2'):'#f5f5f5';bsr2.style.color=bAllb?(bPassb?'#1b5e20':'#c62828'):'#999';}
+  }
+  // ---- VIGYAN-1 ----
+  {
+    const hv = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const va1=['vig1_pratya_s1','vig1_pra_s1','vig1_nond_s1','vig1_lek_s1','vig1_ant_s1'].some(hv);
+    const va2=['vig1_pratya_s2','vig1_pra_s2','vig1_nond_s2','vig1_lek_s2','vig1_ant_s2'].some(hv);
+    const vamu1=n(s.vig1_pratya_s1)+n(s.vig1_pra_s1)+n(s.vig1_nond_s1);
+    const vea=n(s.vig1_lek_s1)+n(s.vig1_ant_s1);
+    const vamu2=n(s.vig1_pratya_s2)+n(s.vig1_pra_s2)+n(s.vig1_nond_s2);
+    const veb=n(s.vig1_lek_s2)+n(s.vig1_ant_s2);
+    const vvar=(va1?vea:0)+(va2?veb:0), vsar=Math.round(vvar/2);
+    const vAny=va1||va2, vPass=vAny&&vsar>=35;
+    const vD=(v,a)=>a?v:'–';
+    setId(`vig1_amu1_${idx}`,vD(vamu1,va1)); setId(`vig1_ea_${idx}`,vD(vea,va1));
+    setId(`vig1_amu2_${idx}`,vD(vamu2,va2)); setId(`vig1_eb_${idx}`,vD(veb,va2));
+    setId(`vig1_var_${idx}`,vAny?vvar:'–'); setId(`vig1_sar_${idx}`,vAny?vsar:'–');
+    const vsr=document.getElementById(`vig1_shr_${idx}`);
+    if(vsr){vsr.textContent=vAny?(vPass?'उत्तीर्ण':'अनुत्तीर्ण'):'–';vsr.style.background=vAny?(vPass?'#c8e6c9':'#ffcdd2'):'#f5f5f5';vsr.style.color=vAny?(vPass?'#1b5e20':'#c62828'):'#999';}
+  }
+  // ---- VIGYAN-2 ----
+  {
+    const hv2 = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const va21=['vig2_pratya_s1','vig2_pra_s1','vig2_nond_s1','vig2_lek_s1','vig2_ant_s1'].some(hv2);
+    const va22=['vig2_pratya_s2','vig2_pra_s2','vig2_nond_s2','vig2_lek_s2','vig2_ant_s2'].some(hv2);
+    const vamu21=n(s.vig2_pratya_s1)+n(s.vig2_pra_s1)+n(s.vig2_nond_s1);
+    const vea2=n(s.vig2_lek_s1)+n(s.vig2_ant_s1);
+    const vamu22=n(s.vig2_pratya_s2)+n(s.vig2_pra_s2)+n(s.vig2_nond_s2);
+    const veb2=n(s.vig2_lek_s2)+n(s.vig2_ant_s2);
+    const vvig2_ab=(va21?vea2:0)+(va22?veb2:0);
+    const vAny2=va21||va22;
+    const vv1a=['vig1_pratya_s1','vig1_pra_s1','vig1_nond_s1','vig1_lek_s1','vig1_ant_s1'].some(hv2);
+    const vv1b=['vig1_pratya_s2','vig1_pra_s2','vig1_nond_s2','vig1_lek_s2','vig1_ant_s2'].some(hv2);
+    const vv1ea=n(s.vig1_lek_s1)+n(s.vig1_ant_s1), vv1eb=n(s.vig1_lek_s2)+n(s.vig1_ant_s2);
+    const vvig1_ab=(vv1a?vv1ea:0)+(vv1b?vv1eb:0);
+    const vAll2=vAny2||(vv1a||vv1b);
+    const vcomb2=vvig1_ab+vvig2_ab, vsar2=Math.round(vcomb2/2);
+    const vPass2=vAll2&&vsar2>=35;
+    const vD2=(v,a)=>a?v:'–';
+    setId(`vig2_amu1_${idx}`,vD2(vamu21,va21)); setId(`vig2_ea_${idx}`,vD2(vea2,va21));
+    setId(`vig2_amu2_${idx}`,vD2(vamu22,va22)); setId(`vig2_eb_${idx}`,vD2(veb2,va22));
+    setId(`vig2_ab_${idx}`,vAny2?vvig2_ab:'–');
+    setId(`vig2_comb_${idx}`,vAll2?vcomb2:'–');
+    setId(`vig2_sar_${idx}`,vAll2?vsar2:'–');
+    const vsr2=document.getElementById(`vig2_shr_${idx}`);
+    if(vsr2){vsr2.textContent=vAll2?(vPass2?'उत्तीर्ण':'अनुत्तीर्ण'):'–';vsr2.style.background=vAll2?(vPass2?'#c8e6c9':'#ffcdd2'):'#f5f5f5';vsr2.style.color=vAll2?(vPass2?'#1b5e20':'#c62828'):'#999';}
+  }
+  // ---- ETIHAS-RAJYASHASTR ----
+  {
+    const he = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const ea1=['et_gruh_s1','et_bahu_s1','et_rup_s1','et_lek_s1','et_ant_s1'].some(he);
+    const ea2=['et_gruh_s2','et_bahu_s2','et_rup_s2','et_lek_s2','et_ant_s2'].some(he);
+    const eamu1=n(s.et_gruh_s1)+n(s.et_bahu_s1), eea=n(s.et_lek_s1)+n(s.et_ant_s1);
+    const eamu2=n(s.et_gruh_s2)+n(s.et_bahu_s2), eeb=n(s.et_lek_s2)+n(s.et_ant_s2);
+    const evar=(ea1?eea:0)+(ea2?eeb:0), esar=Math.round(evar/2);
+    const eAny=ea1||ea2, ePass=eAny&&esar>=35;
+    const eD=(v,a)=>a?v:'–';
+    setId(`et_amu1_${idx}`,eD(eamu1,ea1)); setId(`et_ea_${idx}`,eD(eea,ea1));
+    setId(`et_amu2_${idx}`,eD(eamu2,ea2)); setId(`et_eb_${idx}`,eD(eeb,ea2));
+    setId(`et_var_${idx}`,eAny?evar:'–'); setId(`et_sar_${idx}`,eAny?esar:'–');
+    const esr=document.getElementById(`et_shr_${idx}`);
+    if(esr){esr.textContent=eAny?(ePass?'उत्तीर्ण':'अनुत्तीर्ण'):'–';esr.style.background=eAny?(ePass?'#c8e6c9':'#ffcdd2'):'#f5f5f5';esr.style.color=eAny?(ePass?'#1b5e20':'#c62828'):'#999';}
+  }
+  // ---- BHUGOL ----
+  {
+    const hbh = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const bha1=['bh_gruh_s1','bh_bahu_s1','bh_lek_s1','bh_ant_s1'].some(hbh);
+    const bha2=['bh_gruh_s2','bh_bahu_s2','bh_lek_s2','bh_ant_s2'].some(hbh);
+    const bhamu1=n(s.bh_gruh_s1)+n(s.bh_bahu_s1), bhea=n(s.bh_lek_s1)+n(s.bh_ant_s1);
+    const bhamu2=n(s.bh_gruh_s2)+n(s.bh_bahu_s2), bheb=n(s.bh_lek_s2)+n(s.bh_ant_s2);
+    const bhvar=(bha1?bhea:0)+(bha2?bheb:0);
+    const bhany=bha1||bha2;
+    const eany1b=['et_gruh_s1','et_bahu_s1','et_lek_s1','et_ant_s1'].some(hbh);
+    const eany2b=['et_gruh_s2','et_bahu_s2','et_lek_s2','et_ant_s2'].some(hbh);
+    const eeab=n(s.et_lek_s1)+n(s.et_ant_s1), eebb=n(s.et_lek_s2)+n(s.et_ant_s2);
+    const evarb=(eany1b?eeab:0)+(eany2b?eebb:0);
+    const bhcomb=evarb+bhvar, bhsar=Math.round(bhcomb/2);
+    const bhAll=bhany||(eany1b||eany2b), bhPass=bhAll&&bhsar>=35;
+    const bhD=(v,a)=>a?v:'–';
+    setId(`bh_amu1_${idx}`,bhD(bhamu1,bha1)); setId(`bh_ea_${idx}`,bhD(bhea,bha1));
+    setId(`bh_amu2_${idx}`,bhD(bhamu2,bha2)); setId(`bh_eb_${idx}`,bhD(bheb,bha2));
+    setId(`bh_bvar_${idx}`,bhany?bhvar:'–');
+    setId(`bh_combined_${idx}`,bhAll?bhcomb:'–');
+    setId(`bh_sar_${idx}`,bhAll?bhsar:'–');
+    const bhsr=document.getElementById(`bh_shr_${idx}`);
+    if(bhsr){bhsr.textContent=bhAll?(bhPass?'उत्तीर्ण':'अनुत्तीर्ण'):'–';bhsr.style.background=bhAll?(bhPass?'#c8e6c9':'#ffcdd2'):'#f5f5f5';bhsr.style.color=bhAll?(bhPass?'#1b5e20':'#c62828'):'#999';}
+  }
+  // ---- BHASHA (p1/p2/p3) ----
+  ['p1','p2','p3'].forEach(px => {
+    const has = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const fs1=[px+'_t_sh_s1',px+'_t_bh_s1',px+'_sw1_s1',px+'_sw2_s1',px+'_lekhi_s1',px+'_ant_s1'];
+    const fs2=[px+'_t_sh_s2',px+'_t_bh_s2',px+'_sw1_s2',px+'_sw2_s2',px+'_lekhi_s2',px+'_ant_s2'];
+    const a1=fs1.some(has), a2=fs2.some(has);
+    const e1=fs1.reduce((t,f)=>t+n(s[f]),0), e2=fs2.reduce((t,f)=>t+n(s[f]),0);
+    const ek=(a1?e1:0)+(a2?e2:0), av=Math.round(ek/2);
+    setId(`${px}_e1_${idx}`,a1?e1:'-'); setId(`${px}_e2_${idx}`,a2?e2:'-');
+    setId(`${px}_ekun_${idx}`,(a1||a2)?ek:'-'); setId(`${px}_avg_${idx}`,(a1||a2)?av:'-');
+  });
+
+  // ---- VIGYAN ----
+  const vhas = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+  const vf1=['v1_pratya_s1','v1_nond_s1','v1_upkr_s1','v1_lekhi_s1','v2_pratya_s1','v2_nond_s1','v2_upkr_s1','v2_lekhi_s1'];
+  const vf2=['v1_pratya_s2','v1_nond_s2','v1_upkr_s2','v1_lekhi_s2','v2_pratya_s2','v2_nond_s2','v2_upkr_s2','v2_lekhi_s2'];
+  const va1=vf1.some(vhas), va2=vf2.some(vhas);
+  const v1s1=n(s.v1_pratya_s1)+n(s.v1_nond_s1)+n(s.v1_upkr_s1), v1e1=v1s1+n(s.v1_lekhi_s1);
+  const v2s1=n(s.v2_pratya_s1)+n(s.v2_nond_s1)+n(s.v2_upkr_s1), v2e1=v2s1+n(s.v2_lekhi_s1);
+  const v1s2=n(s.v1_pratya_s2)+n(s.v1_nond_s2)+n(s.v1_upkr_s2), v1e2=v1s2+n(s.v1_lekhi_s2);
+  const v2s2=n(s.v2_pratya_s2)+n(s.v2_nond_s2)+n(s.v2_upkr_s2), v2e2=v2s2+n(s.v2_lekhi_s2);
+  const ve1=v1e1+v2e1, ve2=v1e2+v2e2;
+  const vek=(va1?ve1:0)+(va2?ve2:0), vav=Math.round(vek/2);
+  const Dv=(v,a)=>a?v:'-';
+  setId(`v1s_s1_${idx}`,Dv(v1s1,va1)); setId(`v1e_s1_${idx}`,Dv(v1e1,va1));
+  setId(`v2s_s1_${idx}`,Dv(v2s1,va1)); setId(`v2e_s1_${idx}`,Dv(v2e1,va1));
+  setId(`v_e_s1_${idx}`,Dv(ve1,va1));
+  setId(`v1s_s2_${idx}`,Dv(v1s2,va2)); setId(`v1e_s2_${idx}`,Dv(v1e2,va2));
+  setId(`v2s_s2_${idx}`,Dv(v2s2,va2)); setId(`v2e_s2_${idx}`,Dv(v2e2,va2));
+  setId(`v_e_s2_${idx}`,Dv(ve2,va2));
+  setId(`v_ekun_${idx}`,(va1||va2)?vek:'-'); setId(`v_avg_${idx}`,(va1||va2)?vav:'-');
+
+  // ---- SAMAJIK ----
+  const shas = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+  const sf1=['ss_ir_gruh_s1','ss_ir_pra_s1','ss_ir_lekhi_s1','ss_bh_gruh_s1','ss_bh_pra_s1','ss_bh_lekhi_s1'];
+  const sf2=['ss_ir_gruh_s2','ss_ir_pra_s2','ss_ir_lekhi_s2','ss_bh_gruh_s2','ss_bh_pra_s2','ss_bh_lekhi_s2'];
+  const sa1=sf1.some(shas), sa2=sf2.some(shas);
+  const irs1=n(s.ss_ir_gruh_s1)+n(s.ss_ir_pra_s1), ire1=irs1+n(s.ss_ir_lekhi_s1);
+  const bhs1=n(s.ss_bh_gruh_s1)+n(s.ss_bh_pra_s1), bhe1=bhs1+n(s.ss_bh_lekhi_s1);
+  const irs2=n(s.ss_ir_gruh_s2)+n(s.ss_ir_pra_s2), ire2=irs2+n(s.ss_ir_lekhi_s2);
+  const bhs2=n(s.ss_bh_gruh_s2)+n(s.ss_bh_pra_s2), bhe2=bhs2+n(s.ss_bh_lekhi_s2);
+  const sse1=ire1+bhe1, sse2=ire2+bhe2;
+  const ssek=(sa1?sse1:0)+(sa2?sse2:0), ssav=Math.round(ssek/2);
+  const Ds=(v,a)=>a?v:'-';
+  setId(`ss_irs_s1_${idx}`,Ds(irs1,sa1)); setId(`ss_ire_s1_${idx}`,Ds(ire1,sa1));
+  setId(`ss_bhs_s1_${idx}`,Ds(bhs1,sa1)); setId(`ss_bhe_s1_${idx}`,Ds(bhe1,sa1));
+  setId(`ss_e_s1_${idx}`,Ds(sse1,sa1));
+  setId(`ss_irs_s2_${idx}`,Ds(irs2,sa2)); setId(`ss_ire_s2_${idx}`,Ds(ire2,sa2));
+  setId(`ss_bhs_s2_${idx}`,Ds(bhs2,sa2)); setId(`ss_bhe_s2_${idx}`,Ds(bhe2,sa2));
+  setId(`ss_e_s2_${idx}`,Ds(sse2,sa2));
+  setId(`ss_ekun_${idx}`,(sa1||sa2)?ssek:'-'); setId(`ss_avg_${idx}`,(sa1||sa2)?ssav:'-');
+
+  // ---- SANRAKSHAN ----
+  const snany=['sn_lekhi_s1','sn_upkr_s1','sn_lekhi_s2','sn_upkr_s2'].some(f=>s[f]!==''&&s[f]!==undefined&&s[f]!==null);
+  const sne1=n(s.sn_lekhi_s1)+n(s.sn_upkr_s1), sne2=n(s.sn_lekhi_s2)+n(s.sn_upkr_s2);
+  setId(`sn_e_s1_${idx}`,snany?sne1:'-'); setId(`sn_e_s2_${idx}`,snany?sne2:'-');
+  setId(`sn_ekun_${idx}`,snany?sne1+sne2:'-'); setId(`sn_avg_${idx}`,snany?Math.round((sne1+sne2)/2):'-');
+
+  // ---- AAROGYA ----
+  const avany=['av_t1_s1','av_t2_s1','av_t3_s1','av_t4_s1','av_t5_s1','av_t1_s2','av_t2_s2','av_t3_s2','av_t4_s2','av_t5_s2'].some(f=>s[f]!==''&&s[f]!==undefined&&s[f]!==null);
+  const ave1=n(s.av_t1_s1)+n(s.av_t2_s1)+n(s.av_t3_s1)+n(s.av_t4_s1)+n(s.av_t5_s1);
+  const ave2=n(s.av_t1_s2)+n(s.av_t2_s2)+n(s.av_t3_s2)+n(s.av_t4_s2)+n(s.av_t5_s2);
+  setId(`av_e_s1_${idx}`,avany?ave1:'-'); setId(`av_e_s2_${idx}`,avany?ave2:'-');
+  setId(`av_ekun_${idx}`,avany?ave1+ave2:'-'); setId(`av_grade_${idx}`,avany?calcAvGrade(ave1+ave2):'-');
+}
+
+// Rebuild a single tab by its ID
+function rebuildTabById(tabId) {
+  switch(tabId) {
+    case 'prathamBhasha': buildBhashaTab('prathamBhasha','प्रथम भाषा','p1'); break;
+    case 'dvitiyBhasha':  buildBhashaTab('dvitiyBhasha','द्वितीय भाषा','p2'); break;
+    case 'tritiyBhasha':  buildBhashaTab('tritiyBhasha','तृतीय भाषा','p3'); break;
+    case 'vidyarthi':     buildVidyarthiTab(); break;
+    case 'bijganit1':     buildBijganit1Tab(); break;
+    case 'bhumiiti2':     buildBhumiiti2Tab(); break;
+    case 'vigyan1':       buildVigyan1Tab(); break;
+    case 'vigyan2':       buildVigyan2Tab(); break;
+    case 'etihasrajya':   buildEtihasRajyaTab(); break;
+    case 'bhugol':        buildBhugolTab(); break;
+  }
+  setTimeout(() => { for (let i = 0; i < NUM_STUDENTS; i++) recalcRow(i, null); }, 20);
+}
+
+// Recalculate one row for all subjects
+function recalcRow(i, field) {
+  const s = schoolData.students[i];
+  if (!s) return;
+  const set = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  const filled = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+
+  // === BHASHA recalc ===
+  ['p1','p2','p3'].forEach(px => {
+    const fs1 = [px+'_t_sh_s1',px+'_t_bh_s1',px+'_sw1_s1',px+'_sw2_s1',px+'_lekhi_s1',px+'_ant_s1'];
+    const fs2 = [px+'_t_sh_s2',px+'_t_bh_s2',px+'_sw1_s2',px+'_sw2_s2',px+'_lekhi_s2',px+'_ant_s2'];
+    const anyS1=fs1.some(filled), anyS2=fs2.some(filled);
+    const e1=fs1.reduce((sum,f)=>sum+n(s[f]),0);
+    const e2=fs2.reduce((sum,f)=>sum+n(s[f]),0);
+    set(`${px}_e1_${i}`, anyS1?e1:'-');
+    set(`${px}_e2_${i}`, anyS2?e2:'-');
+    set(`${px}_ekun_${i}`, (anyS1||anyS2)?(anyS1?e1:0)+(anyS2?e2:0):'-');
+    set(`${px}_avg_${i}`, (anyS1||anyS2)?Math.round(((anyS1?e1:0)+(anyS2?e2:0))/2):'-');
+  });
+
+  // === VIGYAN recalc ===
+  const vf1=['v1_pratya_s1','v1_nond_s1','v1_upkr_s1','v1_lekhi_s1','v2_pratya_s1','v2_nond_s1','v2_upkr_s1','v2_lekhi_s1'];
+  const vf2=['v1_pratya_s2','v1_nond_s2','v1_upkr_s2','v1_lekhi_s2','v2_pratya_s2','v2_nond_s2','v2_upkr_s2','v2_lekhi_s2'];
+  const vanyS1=vf1.some(filled), vanyS2=vf2.some(filled);
+  const v1s_s1=n(s.v1_pratya_s1)+n(s.v1_nond_s1)+n(s.v1_upkr_s1); const v1e_s1=v1s_s1+n(s.v1_lekhi_s1);
+  const v2s_s1=n(s.v2_pratya_s1)+n(s.v2_nond_s1)+n(s.v2_upkr_s1); const v2e_s1=v2s_s1+n(s.v2_lekhi_s1);
+  const v1s_s2=n(s.v1_pratya_s2)+n(s.v1_nond_s2)+n(s.v1_upkr_s2); const v1e_s2=v1s_s2+n(s.v1_lekhi_s2);
+  const v2s_s2=n(s.v2_pratya_s2)+n(s.v2_nond_s2)+n(s.v2_upkr_s2); const v2e_s2=v2s_s2+n(s.v2_lekhi_s2);
+  const ve1=v1e_s1+v2e_s1, ve2=v1e_s2+v2e_s2;
+  const vE=(vanyS1?ve1:0)+(vanyS2?ve2:0);
+  set(`v1s_s1_${i}`,vanyS1?v1s_s1:'-'); set(`v1e_s1_${i}`,vanyS1?v1e_s1:'-');
+  set(`v2s_s1_${i}`,vanyS1?v2s_s1:'-'); set(`v2e_s1_${i}`,vanyS1?v2e_s1:'-');
+  set(`v_e_s1_${i}`,vanyS1?ve1:'-');
+  set(`v1s_s2_${i}`,vanyS2?v1s_s2:'-'); set(`v1e_s2_${i}`,vanyS2?v1e_s2:'-');
+  set(`v2s_s2_${i}`,vanyS2?v2s_s2:'-'); set(`v2e_s2_${i}`,vanyS2?v2e_s2:'-');
+  set(`v_e_s2_${i}`,vanyS2?ve2:'-');
+  set(`v_ekun_${i}`,(vanyS1||vanyS2)?vE:'-');
+  set(`v_avg_${i}`,(vanyS1||vanyS2)?Math.round(vE/2):'-');
+
+  // === SAMAJIK recalc ===
+  const sf1=['ss_ir_gruh_s1','ss_ir_pra_s1','ss_ir_lekhi_s1','ss_bh_gruh_s1','ss_bh_pra_s1','ss_bh_lekhi_s1'];
+  const sf2=['ss_ir_gruh_s2','ss_ir_pra_s2','ss_ir_lekhi_s2','ss_bh_gruh_s2','ss_bh_pra_s2','ss_bh_lekhi_s2'];
+  const sanyS1=sf1.some(filled), sanyS2=sf2.some(filled);
+  const irs_s1=n(s.ss_ir_gruh_s1)+n(s.ss_ir_pra_s1); const ire_s1=irs_s1+n(s.ss_ir_lekhi_s1);
+  const bhs_s1=n(s.ss_bh_gruh_s1)+n(s.ss_bh_pra_s1); const bhe_s1=bhs_s1+n(s.ss_bh_lekhi_s1);
+  const irs_s2=n(s.ss_ir_gruh_s2)+n(s.ss_ir_pra_s2); const ire_s2=irs_s2+n(s.ss_ir_lekhi_s2);
+  const bhs_s2=n(s.ss_bh_gruh_s2)+n(s.ss_bh_pra_s2); const bhe_s2=bhs_s2+n(s.ss_bh_lekhi_s2);
+  const sse1=ire_s1+bhe_s1, sse2=ire_s2+bhe_s2;
+  const ssE=(sanyS1?sse1:0)+(sanyS2?sse2:0);
+  set(`ss_irs_s1_${i}`,sanyS1?irs_s1:'-'); set(`ss_ire_s1_${i}`,sanyS1?ire_s1:'-');
+  set(`ss_bhs_s1_${i}`,sanyS1?bhs_s1:'-'); set(`ss_bhe_s1_${i}`,sanyS1?bhe_s1:'-');
+  set(`ss_e_s1_${i}`,sanyS1?sse1:'-');
+  set(`ss_irs_s2_${i}`,sanyS2?irs_s2:'-'); set(`ss_ire_s2_${i}`,sanyS2?ire_s2:'-');
+  set(`ss_bhs_s2_${i}`,sanyS2?bhs_s2:'-'); set(`ss_bhe_s2_${i}`,sanyS2?bhe_s2:'-');
+  set(`ss_e_s2_${i}`,sanyS2?sse2:'-');
+  set(`ss_ekun_${i}`,(sanyS1||sanyS2)?ssE:'-');
+  set(`ss_avg_${i}`,(sanyS1||sanyS2)?Math.round(ssE/2):'-');
+
+  // === SANRAKSHAN recalc ===
+  const snAny=['sn_lekhi_s1','sn_upkr_s1','sn_lekhi_s2','sn_upkr_s2'].some(filled);
+  const sne1=n(s.sn_lekhi_s1)+n(s.sn_upkr_s1);
+  const sne2=n(s.sn_lekhi_s2)+n(s.sn_upkr_s2);
+  set(`sn_e_s1_${i}`,snAny?sne1:'-');
+  set(`sn_e_s2_${i}`,snAny?sne2:'-');
+  set(`sn_ekun_${i}`,snAny?sne1+sne2:'-');
+  set(`sn_avg_${i}`,snAny?Math.round((sne1+sne2)/2):'-');
+
+  // === AAROGYA recalc ===
+  const avAny=['av_t1_s1','av_t2_s1','av_t3_s1','av_t4_s1','av_t5_s1','av_t1_s2','av_t2_s2','av_t3_s2','av_t4_s2','av_t5_s2'].some(filled);
+  const ave1=n(s.av_t1_s1)+n(s.av_t2_s1)+n(s.av_t3_s1)+n(s.av_t4_s1)+n(s.av_t5_s1);
+  const ave2=n(s.av_t1_s2)+n(s.av_t2_s2)+n(s.av_t3_s2)+n(s.av_t4_s2)+n(s.av_t5_s2);
+  set(`av_e_s1_${i}`,avAny?ave1:'-');
+  set(`av_e_s2_${i}`,avAny?ave2:'-');
+  set(`av_ekun_${i}`,avAny?ave1+ave2:'-');
+  set(`av_grade_${i}`,avAny?calcAvGrade(ave1+ave2):'-');
+
+  // === VIDYARTHI auto cells ===
+  const t=calcStudentTotal(s);
+  const eEl=document.getElementById(`vm_ekun_${i}`);
+  const pEl=document.getElementById(`vm_pct_${i}`);
+  const rEl=document.getElementById(`vm_result_${i}`);
+  if(eEl) eEl.textContent=t.total||'-';
+  if(pEl) pEl.textContent=t.total>0?(t.total/600*100).toFixed(1)+'%':'-';
+  if(rEl){rEl.textContent=t.total>0?(isPass(s)?'पास':'नापास'):'-'; rEl.className=t.total>0?(isPass(s)?'pass-cell':'fail-cell'):'';}
+}
+
+// ===== VIDYARTHI =====
+function buildVidyarthiTab() {
+  const el = document.getElementById('vidyarthi');
+  let rows = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    rows += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${makeInput(i,'name',s.name,'name-input')}</td>
+      <td>${makeInput(i,'aiName',s.aiName,'name-input')}</td>
+      <td>${makeInput(i,'gr',s.gr)}</td>
+      <td><input class="td-input" value="9 th" readonly></td>
+      <td>${makeInput(i,'tukdi',s.tukdi)}</td>
+      <td>${makeInput(i,'madhyam',s.madhyam)}</td>
+      <td class="auto-cell" id="vm_ekun_${i}">-</td>
+      <td class="auto-cell" id="vm_pct_${i}">-</td>
+      <td class="auto-cell" id="vm_result_${i}">-</td>
+    </tr>`;
+  }
+  el.innerHTML = `<div class="card">
+    <div class="card-header">👨‍🎓 विद्यार्थी माहिती
+      <div class="card-header-right"><span class="save-status" id="ss_vid">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap"><table>
+      <thead><tr>
+        <th>अ.क्र.</th><th>विद्यार्थ्याचे नाव</th><th>आईचे नाव</th>
+        <th>G.R. No.</th><th>वर्ग</th><th>तुकडी</th><th>माध्यम</th>
+        <th>एकूण /६००</th><th>टक्के %</th><th>अभिप्राय</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div></div>
+  </div>`;
+}
+
+// ===== BHASHA (प्रथम / द्वितीय / तृतीय) =====
+function buildBhashaTab(tabId, title, px) {
+  const el = document.getElementById(tabId);
+  let rows = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const has = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const fs1=[px+'_t_sh_s1',px+'_t_bh_s1',px+'_sw1_s1',px+'_sw2_s1',px+'_lekhi_s1',px+'_ant_s1'];
+    const fs2=[px+'_t_sh_s2',px+'_t_bh_s2',px+'_sw1_s2',px+'_sw2_s2',px+'_lekhi_s2',px+'_ant_s2'];
+    const a1=fs1.some(has), a2=fs2.some(has);
+    const e1=fs1.reduce((t,f)=>t+n(s[f]),0);
+    const e2=fs2.reduce((t,f)=>t+n(s[f]),0);
+    const ek=(a1?e1:0)+(a2?e2:0), av=Math.round(ek/2);
+    const D=(v,a)=>a?v:'-';
+    rows += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${makeInput(i,'name',s.name,'name-input')}</td>
+      <td>${makeInput(i,px+'_t_sh_s1',s[px+'_t_sh_s1'])}</td>
+      <td>${makeInput(i,px+'_t_bh_s1',s[px+'_t_bh_s1'])}</td>
+      <td>${makeInput(i,px+'_sw1_s1',s[px+'_sw1_s1'])}</td>
+      <td>${makeInput(i,px+'_sw2_s1',s[px+'_sw2_s1'])}</td>
+      <td>${makeInput(i,px+'_lekhi_s1',s[px+'_lekhi_s1'])}</td>
+      <td>${makeInput(i,px+'_ant_s1',s[px+'_ant_s1'])}</td>
+      <td class="auto-cell" style="background:#c8e6c9;font-weight:900;" id="${px}_e1_${i}">${D(e1,a1)}</td>
+      <td>${makeInput(i,px+'_t_sh_s2',s[px+'_t_sh_s2'])}</td>
+      <td>${makeInput(i,px+'_t_bh_s2',s[px+'_t_bh_s2'])}</td>
+      <td>${makeInput(i,px+'_sw1_s2',s[px+'_sw1_s2'])}</td>
+      <td>${makeInput(i,px+'_sw2_s2',s[px+'_sw2_s2'])}</td>
+      <td>${makeInput(i,px+'_lekhi_s2',s[px+'_lekhi_s2'])}</td>
+      <td>${makeInput(i,px+'_ant_s2',s[px+'_ant_s2'])}</td>
+      <td class="auto-cell" style="background:#c8e6c9;font-weight:900;" id="${px}_e2_${i}">${D(e2,a2)}</td>
+      <td class="auto-cell" style="background:#a5d6a7;font-weight:900;" id="${px}_ekun_${i}">${(a1||a2)?ek:'-'}</td>
+      <td class="auto-cell" style="background:#a5d6a7;font-weight:900;" id="${px}_avg_${i}">${(a1||a2)?av:'-'}</td>
+    </tr>`;
+  }
+  el.innerHTML = `<div class="card">
+    <div class="card-header">📖 ${title} - निकाल पत्रक
+      <div class="card-header-right"><span class="save-status" id="ss_${px}">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap"><table style="min-width:1100px;">
+      <thead>
+        <tr>
+          <th rowspan="3">अ.क्र.</th><th rowspan="3">विद्यार्थ्याचे नाव</th>
+          <th colspan="7" style="background:#1a3a7a;color:#fff;">प्रथम सत्र (अ)</th>
+          <th colspan="7" style="background:#283593;color:#fff;">द्वितीय सत्र (ब)</th>
+          <th rowspan="3" style="background:#2e7d32;color:#fff;">एकूण<br>/२००</th>
+          <th rowspan="3" style="background:#2e7d32;color:#fff;">सरासरी<br>/१००</th>
+        </tr>
+        <tr>
+          <th>तोंडी श्रवण<br>/५</th><th>तोंडी भाषण<br>/५</th><th>स्वाध्याय १<br>/५</th><th>स्वाध्याय २<br>/५</th><th>लेखी<br>/८०</th><th>अंतर्गत<br>/२०</th><th style="background:#c8e6c9;">एकूण<br>/१००</th>
+          <th>तोंडी श्रवण<br>/५</th><th>तोंडी भाषण<br>/५</th><th>स्वाध्याय १<br>/५</th><th>स्वाध्याय २<br>/५</th><th>लेखी<br>/८०</th><th>अंतर्गत<br>/२०</th><th style="background:#c8e6c9;">एकूण<br>/१००</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table></div></div>
+  </div>`;
+}
+
+
+
+
+// ===== BIJGANIT-1 =====
+function buildBijganit1Tab() {
+  const el = document.getElementById('bijganit1');
+  if (!el) return;
+  let tbody = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const h = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const inp = (field, val) => `<input class="td-input" data-stu="${i}" data-field="${field}" value="${escHtml(String(val||''))}" oninput="onInputChange(this)" placeholder="">`;
+
+    // S1: amu1=gruh+pra, ea=amu1+lek (ant shown but NOT added)
+    const any1 = ['bij1_gruh_s1','bij1_pra_s1','bij1_lek_s1','bij1_ant_s1'].some(h);
+    const amu1 = n(s.bij1_gruh_s1)+n(s.bij1_pra_s1);
+    const ea   = n(s.bij1_lek_s1) + n(s.bij1_ant_s1);
+
+    // S2: amu2=pra_s2 only (no gruh in S2), eb=amu2+lek
+    const any2 = ['bij1_gruh_s2','bij1_pra_s2','bij1_lek_s2','bij1_ant_s2'].some(h);
+    const amu2 = n(s.bij1_gruh_s2)+n(s.bij1_pra_s2);
+    const eb   = n(s.bij1_lek_s2) + n(s.bij1_ant_s2);
+
+    // Final
+    const varshik  = (any1?ea:0)+(any2?eb:0);
+    const sarasari = Math.round(varshik/2);
+    const anyAll   = any1||any2;
+    const pass     = anyAll && sarasari>=35;
+    const D = (v,a) => a ? v : '–';
+
+    tbody += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${inp('name', s.name)}</td>
+      <td>${inp('bij1_gruh_s1', s.bij1_gruh_s1)}</td>
+      <td>${inp('bij1_pra_s1',  s.bij1_pra_s1)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="bij1_amu1_${i}">${D(amu1,any1)}</td>
+      <td>${inp('bij1_lek_s1',  s.bij1_lek_s1)}</td>
+      <td>${inp('bij1_ant_s1',  s.bij1_ant_s1)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="bij1_ea_${i}">${D(ea,any1)}</td>
+      <td>${inp('bij1_gruh_s2', s.bij1_gruh_s2)}</td>
+      <td>${inp('bij1_pra_s2',  s.bij1_pra_s2)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="bij1_amu2_${i}">${D(amu2,any2)}</td>
+      <td>${inp('bij1_lek_s2',  s.bij1_lek_s2)}</td>
+      <td>${inp('bij1_ant_s2',  s.bij1_ant_s2)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="bij1_eb_${i}">${D(eb,any2)}</td>
+      <td class="auto-cell" style="background:#fff176;font-weight:900;font-size:13px;" id="bij1_var_${i}">${anyAll?varshik:'–'}</td>
+      <td class="auto-cell" style="background:#ffe082;font-weight:900;font-size:13px;" id="bij1_sar_${i}">${anyAll?sarasari:'–'}</td>
+      <td class="auto-cell" id="bij1_shr_${i}" style="font-weight:900;background:${anyAll?(pass?'#c8e6c9':'#ffcdd2'):'#f5f5f5'};color:${anyAll?(pass?'#1b5e20':'#c62828'):'#999'};">${anyAll?(pass?'उत्तीर्ण':'अनुत्तीर्ण'):'–'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `<div class="card">
+    <div class="card-header" style="background:linear-gradient(135deg,#1a237e,#1565c0);">
+      🔢 मूल्यमापन गुणनोंदवही &nbsp;|&nbsp; विषय : बीजगणित – १
+      <div class="card-header-right"><span class="save-status" id="ss_bij1">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap">
+    <table style="border-collapse:collapse;font-size:12px;min-width:1050px;">
+      <colgroup>
+        <col style="width:36px"><col style="width:135px">
+        <col style="width:42px"><col style="width:42px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:42px"><col style="width:42px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:52px"><col style="width:48px"><col style="width:70px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;">अ.क्र.</th>
+          <th rowspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;min-width:130px;">विद्यार्थ्याचे नाव</th>
+          <th colspan="3" style="border:2px solid #1565c0;background:#1565c0;color:#fff;">अंतर्गत मूल्यमापन प्रथम सत्र</th>
+          <th colspan="3" style="border:2px solid #0d47a1;background:#0d47a1;color:#fff;">प्रथम सत्र निकाल – अ</th>
+          <th colspan="3" style="border:2px solid #283593;background:#283593;color:#fff;">अंतर्गत मूल्यमापन द्वितीय सत्र</th>
+          <th colspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;">द्वितीय सत्र निकाल – ब</th>
+          <th colspan="3" style="border:2px solid #b71c1c;background:#b71c1c;color:#fff;">वार्षिक निकाल</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #1565c0;background:#bbdefb;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #0d47a1;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (अ)</th>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #283593;background:#bbdefb;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (ब)</th>
+          <th style="border:1px solid #e53935;background:#fff176;font-size:11px;font-weight:900;">एकूण<br>अ+ब</th>
+          <th style="border:1px solid #e53935;background:#ffe082;font-size:11px;font-weight:900;">सरासरी</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;font-size:11px;font-weight:900;">श्रेणी</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #1565c0;background:#bbdefb;color:#1a237e;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #0d47a1;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #283593;background:#bbdefb;color:#1a237e;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:10px;">उत्तीर्ण/<br>अनुत्तीर्ण</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>
+    </div></div></div>`;
+}
+
+
+// ===== BHUMIITI-2 =====
+function buildBhumiiti2Tab() {
+  const el = document.getElementById('bhumiiti2');
+  if (!el) return;
+  let tbody = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const h = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const inp = (field, val) => `<input class="td-input" data-stu="${i}" data-field="${field}" value="${escHtml(String(val||''  ))}" oninput="onInputChange(this)" placeholder="">`;
+
+    // Bhu2 S1
+    const any1 = ['bhu2_gruh_s1','bhu2_pra_s1','bhu2_lek_s1','bhu2_ant_s1'].some(h);
+    const amu1 = n(s.bhu2_gruh_s1)+n(s.bhu2_pra_s1);
+    const ea   = n(s.bhu2_lek_s1)+n(s.bhu2_ant_s1);
+
+    // Bhu2 S2
+    const any2 = ['bhu2_gruh_s2','bhu2_pra_s2','bhu2_lek_s2','bhu2_ant_s2'].some(h);
+    const amu2 = n(s.bhu2_gruh_s2)+n(s.bhu2_pra_s2);
+    const eb   = n(s.bhu2_lek_s2)+n(s.bhu2_ant_s2);
+
+    // Bhu2 varshik (a+b)
+    const bhu2_ab = (any1?ea:0)+(any2?eb:0);
+    const anyBhu  = any1||any2;
+
+    // Bij1 varshik (from bij1 fields)
+    const bj1 = ['bij1_gruh_s1','bij1_pra_s1','bij1_lek_s1','bij1_ant_s1'].some(h);
+    const bj2 = ['bij1_gruh_s2','bij1_pra_s2','bij1_lek_s2','bij1_ant_s2'].some(h);
+    const bij1_ea = n(s.bij1_lek_s1)+n(s.bij1_ant_s1);
+    const bij1_eb = n(s.bij1_lek_s2)+n(s.bij1_ant_s2);
+    const bij1_ab = (bj1?bij1_ea:0)+(bj2?bij1_eb:0);
+
+    // Combined Bij1+Bhu2
+    const anyAll   = anyBhu||(bj1||bj2);
+    const combined = bij1_ab + bhu2_ab;   // /200
+    const sarasari = Math.round(combined/2); // /100
+    const pass     = anyAll && sarasari>=35;
+    const D = (v,a) => a ? v : '–';
+
+    tbody += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${inp('name', s.name)}</td>
+      <td>${inp('bhu2_gruh_s1', s.bhu2_gruh_s1)}</td>
+      <td>${inp('bhu2_pra_s1',  s.bhu2_pra_s1)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="bhu2_amu1_${i}">${D(amu1,any1)}</td>
+      <td>${inp('bhu2_lek_s1',  s.bhu2_lek_s1)}</td>
+      <td>${inp('bhu2_ant_s1',  s.bhu2_ant_s1)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="bhu2_ea_${i}">${D(ea,any1)}</td>
+      <td>${inp('bhu2_gruh_s2', s.bhu2_gruh_s2)}</td>
+      <td>${inp('bhu2_pra_s2',  s.bhu2_pra_s2)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="bhu2_amu2_${i}">${D(amu2,any2)}</td>
+      <td>${inp('bhu2_lek_s2',  s.bhu2_lek_s2)}</td>
+      <td>${inp('bhu2_ant_s2',  s.bhu2_ant_s2)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="bhu2_eb_${i}">${D(eb,any2)}</td>
+      <td class="auto-cell" style="background:#ffe0b2;font-weight:900;font-size:12px;" id="bhu2_ab_${i}">${anyBhu?bhu2_ab:'–'}</td>
+      <td class="auto-cell" style="background:#ffcc80;font-weight:900;font-size:12px;" id="bhu2_comb_${i}">${anyAll?combined:'–'}</td>
+      <td class="auto-cell" style="background:#fff176;font-weight:900;font-size:12px;" id="bhu2_sar_${i}">${anyAll?sarasari:'–'}</td>
+      <td class="auto-cell" id="bhu2_shr_${i}" style="font-weight:900;background:${anyAll?(pass?'#c8e6c9':'#ffcdd2'):'#f5f5f5'};color:${anyAll?(pass?'#1b5e20':'#c62828'):'#999'};">${anyAll?(pass?'उत्तीर्ण':'अनुत्तीर्ण'):'–'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `<div class="card">
+    <div class="card-header" style="background:linear-gradient(135deg,#1a237e,#1565c0);">
+      📐 मूल्यमापन गुणनोंदवही &nbsp;|&nbsp; विषय : भूमिती – २
+      <div class="card-header-right"><span class="save-status" id="ss_bhu2">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap">
+    <table style="border-collapse:collapse;font-size:12px;min-width:1280px;">
+      <colgroup>
+        <col style="width:36px"><col style="width:130px">
+        <col style="width:42px"><col style="width:42px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:42px"><col style="width:42px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:52px"><col style="width:58px"><col style="width:50px"><col style="width:68px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;">अ.क्र.</th>
+          <th rowspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;min-width:125px;">विद्यार्थ्याचे नाव</th>
+          <th colspan="3" style="border:2px solid #1565c0;background:#1565c0;color:#fff;">अंतर्गत मूल्यमापन प्रथम सत्र</th>
+          <th colspan="3" style="border:2px solid #0d47a1;background:#0d47a1;color:#fff;">प्रथम सत्र निकाल – अ</th>
+          <th colspan="3" style="border:2px solid #283593;background:#283593;color:#fff;">अंतर्गत मूल्यमापन द्वितीय सत्र</th>
+          <th colspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;">द्वितीय सत्र निकाल – ब</th>
+          <th colspan="4" style="border:2px solid #b71c1c;background:#b71c1c;color:#fff;">निकाल</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #1565c0;background:#bbdefb;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #0d47a1;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (अ)</th>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #90caf9;background:#e3f2fd;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #283593;background:#bbdefb;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (ब)</th>
+          <th style="border:1px solid #e53935;background:#ffe0b2;font-size:11px;font-weight:900;">गणित<br>अ+ब</th>
+          <th style="border:1px solid #e53935;background:#ffcc80;font-size:11px;font-weight:900;">एकूण<br>बीज+भू</th>
+          <th style="border:1px solid #e53935;background:#fff176;font-size:11px;font-weight:900;">सरासरी</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;font-size:11px;font-weight:900;">श्रेणी</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #1565c0;background:#bbdefb;color:#1a237e;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #0d47a1;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/५</th>
+          <th style="border:1px solid #283593;background:#bbdefb;color:#1a237e;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#fff3e0;color:#e65100;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#fff3e0;color:#e65100;font-weight:900;font-size:12px;">/२००</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:10px;">उत्तीर्ण/<br>अनुत्तीर्ण</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>
+    </div></div></div>`;
+}
+
+
+// ===== ETIHAS-RAJYASHASTR =====
+function buildEtihasRajyaTab() {
+  const el = document.getElementById('etihasrajya');
+  if (!el) return;
+  let tbody = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const h = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const inp = (field, val) => `<input class="td-input" data-stu="${i}" data-field="${field}" value="${escHtml(String(val||''  ))}" oninput="onInputChange(this)" placeholder="">`;
+
+    // S1: amu = gruh+bahu, ekun_a = lekhi+ant (rup is input only, NOT added)
+    const any1 = ['et_gruh_s1','et_bahu_s1','et_rup_s1','et_lek_s1','et_ant_s1'].some(h);
+    const amu1 = n(s.et_gruh_s1)+n(s.et_bahu_s1);
+    const ea   = n(s.et_lek_s1)+n(s.et_ant_s1);
+
+    // S2: same
+    const any2 = ['et_gruh_s2','et_bahu_s2','et_rup_s2','et_lek_s2','et_ant_s2'].some(h);
+    const amu2 = n(s.et_gruh_s2)+n(s.et_bahu_s2);
+    const eb   = n(s.et_lek_s2)+n(s.et_ant_s2);
+
+    const varshik  = (any1?ea:0)+(any2?eb:0);
+    const sarasari = Math.round(varshik/2);
+    const anyAll   = any1||any2;
+    const pass     = anyAll && sarasari>=35;
+    const D = (v,a) => a ? v : '–';
+
+    tbody += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${inp('name', s.name)}</td>
+      <td>${inp('et_gruh_s1', s.et_gruh_s1)}</td>
+      <td>${inp('et_bahu_s1', s.et_bahu_s1)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="et_amu1_${i}">${D(amu1,any1)}</td>
+      <td>${inp('et_rup_s1',  s.et_rup_s1)}</td>
+      <td>${inp('et_lek_s1',  s.et_lek_s1)}</td>
+      <td>${inp('et_ant_s1',  s.et_ant_s1)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="et_ea_${i}">${D(ea,any1)}</td>
+      <td>${inp('et_gruh_s2', s.et_gruh_s2)}</td>
+      <td>${inp('et_bahu_s2', s.et_bahu_s2)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="et_amu2_${i}">${D(amu2,any2)}</td>
+      <td>${inp('et_rup_s2',  s.et_rup_s2)}</td>
+      <td>${inp('et_lek_s2',  s.et_lek_s2)}</td>
+      <td>${inp('et_ant_s2',  s.et_ant_s2)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="et_eb_${i}">${D(eb,any2)}</td>
+      <td class="auto-cell" style="background:#fff176;font-weight:900;font-size:13px;" id="et_var_${i}">${anyAll?varshik:'–'}</td>
+      <td class="auto-cell" style="background:#ffe082;font-weight:900;font-size:13px;" id="et_sar_${i}">${anyAll?sarasari:'–'}</td>
+      <td class="auto-cell" id="et_shr_${i}" style="font-weight:900;background:${anyAll?(pass?'#c8e6c9':'#ffcdd2'):'#f5f5f5'};color:${anyAll?(pass?'#1b5e20':'#c62828'):'#999'};">${anyAll?(pass?'उत्तीर्ण':'अनुत्तीर्ण'):'–'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `<div class="card">
+    <div class="card-header" style="background:linear-gradient(135deg,#4a148c,#6a1b9a);">
+      📜 मूल्यमापन गुणनोंदवही &nbsp;|&nbsp; विषय : इतिहास – राज्यशास्त्र
+      <div class="card-header-right"><span class="save-status" id="ss_etihas">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap">
+    <table style="border-collapse:collapse;font-size:12px;min-width:1180px;">
+      <colgroup>
+        <col style="width:36px"><col style="width:135px">
+        <col style="width:42px"><col style="width:42px"><col style="width:46px"><col style="width:42px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:42px"><col style="width:42px"><col style="width:46px"><col style="width:42px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:52px"><col style="width:48px"><col style="width:68px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="3" style="border:2px solid #4a148c;background:#4a148c;color:#fff;">अ.क्र.</th>
+          <th rowspan="3" style="border:2px solid #4a148c;background:#4a148c;color:#fff;min-width:130px;">विद्यार्थ्याचे नाव</th>
+          <th colspan="4" style="border:2px solid #6a1b9a;background:#6a1b9a;color:#fff;">अंतर्गत मूल्यमापन प्रथम सत्र</th>
+          <th colspan="3" style="border:2px solid #4a148c;background:#4a148c;color:#fff;">प्रथम सत्र निकाल – अ</th>
+          <th colspan="4" style="border:2px solid #7b1fa2;background:#7b1fa2;color:#fff;">अंतर्गत मूल्यमापन द्वितीय सत्र</th>
+          <th colspan="3" style="border:2px solid #4a148c;background:#4a148c;color:#fff;">द्वितीय सत्र निकाल – ब</th>
+          <th colspan="3" style="border:2px solid #b71c1c;background:#b71c1c;color:#fff;">वार्षिक निकाल</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ce93d8;background:#f3e5f5;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #ce93d8;background:#f3e5f5;font-size:11px;">बहुप.<br>प.चा.</th>
+          <th style="border:1px solid #6a1b9a;background:#e1bee7;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #ce93d8;background:#f3e5f5;font-size:11px;">रुपांतरित</th>
+          <th style="border:1px solid #ce93d8;background:#ede7f6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #ce93d8;background:#ede7f6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #4a148c;background:#9c27b0;font-size:11px;font-weight:900;color:#fff;">एकूण<br>गुण (अ)</th>
+          <th style="border:1px solid #ce93d8;background:#f3e5f5;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #ce93d8;background:#f3e5f5;font-size:11px;">बहुप.<br>प.चा.</th>
+          <th style="border:1px solid #7b1fa2;background:#e1bee7;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #ce93d8;background:#f3e5f5;font-size:11px;">रुपांतरित</th>
+          <th style="border:1px solid #ce93d8;background:#ede7f6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #ce93d8;background:#ede7f6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #4a148c;background:#9c27b0;font-size:11px;font-weight:900;color:#fff;">एकूण<br>गुण (ब)</th>
+          <th style="border:1px solid #e53935;background:#fff176;font-size:11px;font-weight:900;">एकूण<br>अ+ब</th>
+          <th style="border:1px solid #e53935;background:#ffe082;font-size:11px;font-weight:900;">सरासरी</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;font-size:11px;font-weight:900;">श्रेणी</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #6a1b9a;background:#e1bee7;color:#4a148c;font-weight:900;font-size:11px;">/२०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #4a148c;background:#9c27b0;color:#fff;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #7b1fa2;background:#e1bee7;color:#4a148c;font-weight:900;font-size:11px;">/२०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #4a148c;background:#9c27b0;color:#fff;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:10px;">उत्तीर्ण/<br>अनुत्तीर्ण</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>
+    </div></div></div>`;
+}
+
+// ===== BHUGOL =====
+function buildBhugolTab() {
+  const el = document.getElementById('bhugol');
+  if (!el) return;
+  let tbody = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const h = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const inp = (field, val) => `<input class="td-input" data-stu="${i}" data-field="${field}" value="${escHtml(String(val||''  ))}" oninput="onInputChange(this)" placeholder="">`;
+
+    // Bhugol S1
+    const bany1 = ['bh_gruh_s1','bh_bahu_s1','bh_lek_s1','bh_ant_s1'].some(h);
+    const bamu1 = n(s.bh_gruh_s1)+n(s.bh_bahu_s1);
+    const bea   = n(s.bh_lek_s1)+n(s.bh_ant_s1);
+
+    // Bhugol S2
+    const bany2 = ['bh_gruh_s2','bh_bahu_s2','bh_lek_s2','bh_ant_s2'].some(h);
+    const bamu2 = n(s.bh_gruh_s2)+n(s.bh_bahu_s2);
+    const beb   = n(s.bh_lek_s2)+n(s.bh_ant_s2);
+
+    // Bhugol varshik
+    const bvar = (bany1?bea:0)+(bany2?beb:0);
+    const bany = bany1||bany2;
+
+    // Etihas varshik (from etihas fields)
+    const eany1 = ['et_gruh_s1','et_bahu_s1','et_lek_s1','et_ant_s1'].some(h);
+    const eea   = n(s.et_lek_s1)+n(s.et_ant_s1);
+    const eany2 = ['et_gruh_s2','et_bahu_s2','et_lek_s2','et_ant_s2'].some(h);
+    const eeb   = n(s.et_lek_s2)+n(s.et_ant_s2);
+    const evar  = (eany1?eea:0)+(eany2?eeb:0);
+
+    // Combined Etihas+Bhugol
+    const anyAll   = bany||(eany1||eany2);
+    const combined = evar + bvar;           // /200
+    const sarasari = Math.round(combined/2); // /100
+    const pass     = anyAll && sarasari>=35;
+    const D = (v,a) => a ? v : '–';
+
+    tbody += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${inp('name', s.name)}</td>
+      <td>${inp('bh_gruh_s1', s.bh_gruh_s1)}</td>
+      <td>${inp('bh_bahu_s1', s.bh_bahu_s1)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="bh_amu1_${i}">${D(bamu1,bany1)}</td>
+      <td>${inp('bh_rup_s1',  s.bh_rup_s1)}</td>
+      <td>${inp('bh_lek_s1',  s.bh_lek_s1)}</td>
+      <td>${inp('bh_ant_s1',  s.bh_ant_s1)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="bh_ea_${i}">${D(bea,bany1)}</td>
+      <td>${inp('bh_gruh_s2', s.bh_gruh_s2)}</td>
+      <td>${inp('bh_bahu_s2', s.bh_bahu_s2)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="bh_amu2_${i}">${D(bamu2,bany2)}</td>
+      <td>${inp('bh_rup_s2',  s.bh_rup_s2)}</td>
+      <td>${inp('bh_lek_s2',  s.bh_lek_s2)}</td>
+      <td>${inp('bh_ant_s2',  s.bh_ant_s2)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="bh_eb_${i}">${D(beb,bany2)}</td>
+      <td class="auto-cell" style="background:#ffe0b2;font-weight:900;font-size:12px;" id="bh_bvar_${i}">${bany?bvar:'–'}</td>
+      <td class="auto-cell" style="background:#ffcc80;font-weight:900;font-size:12px;" id="bh_combined_${i}">${anyAll?combined:'–'}</td>
+      <td class="auto-cell" style="background:#fff176;font-weight:900;font-size:12px;" id="bh_sar_${i}">${anyAll?sarasari:'–'}</td>
+      <td class="auto-cell" id="bh_shr_${i}" style="font-weight:900;background:${anyAll?(pass?'#c8e6c9':'#ffcdd2'):'#f5f5f5'};color:${anyAll?(pass?'#1b5e20':'#c62828'):'#999'};">${anyAll?(pass?'उत्तीर्ण':'अनुत्तीर्ण'):'–'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `<div class="card">
+    <div class="card-header" style="background:linear-gradient(135deg,#01579b,#0277bd);">
+      🌍 मूल्यमापन गुणनोंदवही &nbsp;|&nbsp; विषय : भुगोल
+      <div class="card-header-right"><span class="save-status" id="ss_bhugol">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap">
+    <table style="border-collapse:collapse;font-size:12px;min-width:1280px;">
+      <colgroup>
+        <col style="width:36px"><col style="width:130px">
+        <col style="width:40px"><col style="width:40px"><col style="width:44px"><col style="width:40px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:40px"><col style="width:40px"><col style="width:44px"><col style="width:40px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:52px"><col style="width:58px"><col style="width:50px"><col style="width:68px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="3" style="border:2px solid #01579b;background:#01579b;color:#fff;">अ.क्र.</th>
+          <th rowspan="3" style="border:2px solid #01579b;background:#01579b;color:#fff;min-width:125px;">विद्यार्थ्याचे नाव</th>
+          <th colspan="4" style="border:2px solid #0277bd;background:#0277bd;color:#fff;">अंतर्गत मूल्यमापन प्रथम सत्र</th>
+          <th colspan="3" style="border:2px solid #01579b;background:#01579b;color:#fff;">प्रथम सत्र निकाल – अ</th>
+          <th colspan="4" style="border:2px solid #0288d1;background:#0288d1;color:#fff;">अंतर्गत मूल्यमापन द्वितीय सत्र</th>
+          <th colspan="3" style="border:2px solid #01579b;background:#01579b;color:#fff;">द्वितीय सत्र निकाल – ब</th>
+          <th colspan="4" style="border:2px solid #b71c1c;background:#b71c1c;color:#fff;">निकाल</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #81d4fa;background:#e1f5fe;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #81d4fa;background:#e1f5fe;font-size:11px;">बहुप.<br>प.चा.</th>
+          <th style="border:1px solid #0277bd;background:#b3e5fc;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #81d4fa;background:#e1f5fe;font-size:11px;">रुपांतरित</th>
+          <th style="border:1px solid #81d4fa;background:#e3f2fd;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #81d4fa;background:#e3f2fd;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #01579b;background:#29b6f6;font-size:11px;font-weight:900;color:#fff;">एकूण<br>गुण (अ)</th>
+          <th style="border:1px solid #81d4fa;background:#e1f5fe;font-size:11px;">गृहपाठ</th>
+          <th style="border:1px solid #81d4fa;background:#e1f5fe;font-size:11px;">बहुप.<br>प.चा.</th>
+          <th style="border:1px solid #0288d1;background:#b3e5fc;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #81d4fa;background:#e1f5fe;font-size:11px;">रुपांतरित</th>
+          <th style="border:1px solid #81d4fa;background:#e3f2fd;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #81d4fa;background:#e3f2fd;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #01579b;background:#29b6f6;font-size:11px;font-weight:900;color:#fff;">एकूण<br>गुण (ब)</th>
+          <th style="border:1px solid #e53935;background:#ffe0b2;font-size:11px;font-weight:900;">एकूण<br>भुगोल<br>अ+ब</th>
+          <th style="border:1px solid #e53935;background:#ffcc80;font-size:11px;font-weight:900;">एकूण<br>इति.+भू.<br>/२००</th>
+          <th style="border:1px solid #e53935;background:#fff176;font-size:11px;font-weight:900;">सरासरी<br>/१००</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;font-size:11px;font-weight:900;">श्रेणी</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #0277bd;background:#b3e5fc;color:#01579b;font-weight:900;font-size:11px;">/२०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #01579b;background:#29b6f6;color:#fff;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #0288d1;background:#b3e5fc;color:#01579b;font-weight:900;font-size:11px;">/२०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #01579b;background:#29b6f6;color:#fff;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#fff3e0;color:#e65100;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#fff3e0;color:#e65100;font-weight:900;font-size:12px;">/२००</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:10px;">उत्तीर्ण/<br>अनुत्तीर्ण</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>
+    </div></div></div>`;
+}
+
+// ========== CALCULATIONS ==========
+function calcStudentTotal(s) {
+  const p1s1 = n(s.p1_t_sh_s1)+n(s.p1_t_bh_s1)+n(s.p1_sw1_s1)+n(s.p1_sw2_s1)+n(s.p1_lekhi_s1)+n(s.p1_ant_s1);
+  const p1s2 = n(s.p1_t_sh_s2)+n(s.p1_t_bh_s2)+n(s.p1_sw1_s2)+n(s.p1_sw2_s2)+n(s.p1_lekhi_s2)+n(s.p1_ant_s2);
+  const p2s1 = n(s.p2_t_sh_s1)+n(s.p2_t_bh_s1)+n(s.p2_sw1_s1)+n(s.p2_sw2_s1)+n(s.p2_lekhi_s1)+n(s.p2_ant_s1);
+  const p2s2 = n(s.p2_t_sh_s2)+n(s.p2_t_bh_s2)+n(s.p2_sw1_s2)+n(s.p2_sw2_s2)+n(s.p2_lekhi_s2)+n(s.p2_ant_s2);
+  const p3s1 = n(s.p3_t_sh_s1)+n(s.p3_t_bh_s1)+n(s.p3_sw1_s1)+n(s.p3_sw2_s1)+n(s.p3_lekhi_s1)+n(s.p3_ant_s1);
+  const p3s2 = n(s.p3_t_sh_s2)+n(s.p3_t_bh_s2)+n(s.p3_sw1_s2)+n(s.p3_sw2_s2)+n(s.p3_lekhi_s2)+n(s.p3_ant_s2);
+  // Ganit: antargat = gruh+rup (NOT pra), ekun = antargat+lekhi (Excel formula)
+  const gns1 = (n(s.g_bij_gruh_s1)+n(s.g_bij_rup_s1)+n(s.g_bij_lekhi_s1))+(n(s.g_bhu_gruh_s1)+n(s.g_bhu_rup_s1)+n(s.g_bhu_lekhi_s1));
+  const gns2 = (n(s.g_bij_gruh_s2)+n(s.g_bij_rup_s2)+n(s.g_bij_lekhi_s2))+(n(s.g_bhu_gruh_s2)+n(s.g_bhu_rup_s2)+n(s.g_bhu_lekhi_s2));
+  const vgs1 = n(s.v1_pratya_s1)+n(s.v1_nond_s1)+n(s.v1_upkr_s1)+n(s.v1_lekhi_s1)+n(s.v2_pratya_s1)+n(s.v2_nond_s1)+n(s.v2_upkr_s1)+n(s.v2_lekhi_s1);
+  const vgs2 = n(s.v1_pratya_s2)+n(s.v1_nond_s2)+n(s.v1_upkr_s2)+n(s.v1_lekhi_s2)+n(s.v2_pratya_s2)+n(s.v2_nond_s2)+n(s.v2_upkr_s2)+n(s.v2_lekhi_s2);
+  const sss1 = n(s.ss_ir_gruh_s1)+n(s.ss_ir_pra_s1)+n(s.ss_ir_lekhi_s1)+n(s.ss_bh_gruh_s1)+n(s.ss_bh_pra_s1)+n(s.ss_bh_lekhi_s1);
+  const sss2 = n(s.ss_ir_gruh_s2)+n(s.ss_ir_pra_s2)+n(s.ss_ir_lekhi_s2)+n(s.ss_bh_gruh_s2)+n(s.ss_bh_pra_s2)+n(s.ss_bh_lekhi_s2);
+  const sn = Math.round((n(s.sn_lekhi_s1)+n(s.sn_upkr_s1)+n(s.sn_lekhi_s2)+n(s.sn_upkr_s2))/2);
+  const av = n(s.av_t1_s1)+n(s.av_t2_s1)+n(s.av_t3_s1)+n(s.av_t4_s1)+n(s.av_t5_s1)+n(s.av_t1_s2)+n(s.av_t2_s2)+n(s.av_t3_s2)+n(s.av_t4_s2)+n(s.av_t5_s2);
+  const p1avg=Math.round((p1s1+p1s2)/2), p2avg=Math.round((p2s1+p2s2)/2), p3avg=Math.round((p3s1+p3s2)/2);
+  const gnavg=Math.round((gns1+gns2)/2), vgavg=Math.round((vgs1+vgs2)/2), ssavg=Math.round((sss1+sss2)/2);
+  const total = p1avg+p2avg+p3avg+gnavg+vgavg+ssavg;
+  return {p1s1,p1s2,p1avg,p2s1,p2s2,p2avg,p3s1,p3s2,p3avg,gns1,gns2,gnavg,vgs1,vgs2,vgavg,sss1,sss2,ssavg,sn,av,total,
+    p1:p1avg,p2:p2avg,p3:p3avg,gn:gnavg,vg:vgavg,ss:ssavg};
+}
+
+function getGrade(pct) {
+  if (pct>=75) return 'A'; if (pct>=60) return 'B';
+  if (pct>=50) return 'C'; if (pct>=35) return 'D'; return 'E';
+}
+function isPass(s) {
+  const t = calcStudentTotal(s);
+  return t.total>0 && t.p1>=35 && t.p2>=35 && t.p3>=35 && t.gn>=35 && t.vg>=35 && t.ss>=35;
+}
+
+function updateNikaalTable() {
+  const tbody = document.getElementById('nikaalBody');
+  const homeBody = document.getElementById('homeResultBody');
+  if (!tbody||!homeBody) return;
+  let nR='', hR='';
+  schoolData.students.forEach((s,i)=>{
+    if(!s.name) return;
+    const t=calcStudentTotal(s);
+    const pct=t.total>0?(t.total/600*100).toFixed(1):0;
+    const pass=isPass(s);
+    const grade=t.total>0?getGrade(parseFloat(pct)):'-';
+    const rcls=t.total>0?(pass?'pass-cell':'fail-cell'):'';
+    const ab=t.total>0?(pass?'✅ पास':'❌ नापास'):'-';
+    nR+=`<tr><td class="cr-num">${i+1}</td><td style="text-align:left;font-weight:700;">${escHtml(s.name)}</td>
+      <td class="auto-cell">${t.p1||'-'}</td><td class="auto-cell">${t.p2||'-'}</td><td class="auto-cell">${t.p3||'-'}</td>
+      <td class="auto-cell">${t.gn||'-'}</td><td class="auto-cell">${t.vg||'-'}</td><td class="auto-cell">${t.ss||'-'}</td>
+      <td class="auto-cell">${s.svk_grade_s1||'-'}</td><td class="auto-cell">${t.sn||'-'}</td><td class="auto-cell">${t.av||'-'}</td>
+      <td class="auto-cell"><b style="font-size:15px;">${t.total||'-'}</b></td>
+      <td class="auto-cell" style="color:#2e7d32;"><b>${t.total>0?pct+'%':'-'}</b></td>
+      <td class="${rcls}">${ab}</td><td class="auto-cell"><b style="font-size:15px;">${grade}</b></td></tr>`;
+    hR+=`<tr><td class="cr-num">${i+1}</td><td style="text-align:left;font-weight:700;">${escHtml(s.name)}</td>
+      <td class="auto-cell">${t.p1||'-'}</td><td class="auto-cell">${t.p2||'-'}</td><td class="auto-cell">${t.p3||'-'}</td>
+      <td class="auto-cell">${t.gn||'-'}</td><td class="auto-cell">${t.vg||'-'}</td><td class="auto-cell">${t.ss||'-'}</td>
+      <td class="auto-cell">${s.svk_grade_s1||'-'}</td><td class="auto-cell">${t.sn||'-'}</td><td class="auto-cell">${t.av||'-'}</td>
+      <td class="auto-cell"><b>${t.total||'-'}</b></td>
+      <td class="auto-cell" style="color:#2e7d32;">${t.total>0?pct+'%':'-'}</td>
+      <td class="${rcls}">${ab}</td></tr>`;
+  });
+  tbody.innerHTML=nR||'<tr><td colspan="15" style="text-align:center;color:#999;padding:20px;">विद्यार्थ्यांची नावे भरा</td></tr>';
+  homeBody.innerHTML=hR||'<tr><td colspan="14" style="text-align:center;color:#999;padding:20px;">अजून data नाही</td></tr>';
+}
+
+function updateHomeStats() {
+  let total=0,pass=0,fail=0;
+  schoolData.students.forEach(s=>{
+    if(!s.name) return; total++;
+    const t=calcStudentTotal(s);
+    if(t.total>0){if(isPass(s))pass++;else fail++;}
+  });
+  document.getElementById('statTotal').textContent=total;
+  document.getElementById('statPass').textContent=pass;
+  document.getElementById('statFail').textContent=fail;
+  const pct=total>0?Math.round(pass/total*100):0;
+  document.getElementById('statPct').textContent=pct+'%';
+  schoolData.students.forEach((s,i)=>{
+    const t=calcStudentTotal(s);
+    const ekunEl=document.getElementById('vm_ekun_'+i);
+    const pctEl=document.getElementById('vm_pct_'+i);
+    const resEl=document.getElementById('vm_result_'+i);
+    if(ekunEl) ekunEl.textContent=t.total||'-';
+    if(pctEl) pctEl.textContent=t.total>0?(t.total/600*100).toFixed(1)+'%':'-';
+    if(resEl){resEl.textContent=t.total>0?(isPass(s)?'पास':'नापास'):'-';resEl.className=t.total>0?(isPass(s)?'pass-cell':'fail-cell'):'';}
+  });
+}
+
+// ========== SHARE / EXPORT / IMPORT ==========
+function openShareModal() {
+  document.getElementById('editorCodeDisplay').textContent = EDITOR_CODE;
+  document.getElementById('importMsg').style.display = 'none';
+  document.getElementById('shareModal').style.display = 'flex';
+}
+
+function closeShareModal() {
+  document.getElementById('shareModal').style.display = 'none';
+}
+
+// Export all data as JSON file
+function exportData() {
+  collectFormData();
+  const exportObj = {
+    version: 'MPS_v1',
+    exportedBy: currentUser,
+    exportedAt: new Date().toLocaleString('mr-IN'),
+    students: schoolData.students
+  };
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `MPS_Data_${new Date().toLocaleDateString('en-IN').replace(/\//g,'_')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Data Export झाला! File download झाली.', 'green');
+}
+
+// Import data from JSON file
+function importData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (imported.version === 'MPS_v1' && imported.students) {
+        schoolData.students = imported.students;
+        // Ensure 60 students
+        while (schoolData.students.length < NUM_STUDENTS) {
+          const i = schoolData.students.length;
+          schoolData.students.push({...getDefaultStudents()[i], num: i+1});
+        }
+        saveData();
+        buildAllTabs();
+        document.getElementById('importMsg').style.display = 'block';
+        document.getElementById('importMsg').textContent = `✅ Data Import यशस्वी! ${imported.exportedBy || 'User'} यांनी ${imported.exportedAt || ''} भरलेला data load झाला.`;
+        showToast('✅ Data Import यशस्वी!', 'green');
+      } else {
+        alert('❌ चुकीची file! MPS data file निवडा.');
+      }
+    } catch(err) {
+      alert('❌ File read करता आली नाही. योग्य JSON file निवडा.');
+    }
+    input.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// Editor Export (for sending back to admin)
+function editorExport() {
+  collectFormData();
+  const exportObj = {
+    version: 'MPS_v1',
+    exportedBy: currentUser + ' (Editor)',
+    exportedAt: new Date().toLocaleString('mr-IN'),
+    students: schoolData.students
+  };
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `MPS_Editor_${currentUser}_${new Date().toLocaleDateString('en-IN').replace(/\//g,'_')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📤 Data Export झाला! Admin ला ही file पाठवा.', 'green');
+}
+
+// ========== AUTO SAVE every 60 sec ==========
+setInterval(() => {
+  if (currentUser) {
+    collectFormData();
+    saveData();
+    showToast('🔄 Auto-saved!');
+  }
+}, 60000);
+
+// ========== TOAST ==========
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' '+type : '');
+  setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+// Close modal on outside click
+document.getElementById('shareModal').addEventListener('click', function(e) {
+  if (e.target === this) closeShareModal();
+});
+
+// ===== VIGYAN-1 =====
+function buildVigyan1Tab() {
+  const el = document.getElementById('vigyan1');
+  if (!el) return;
+  let tbody = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const h = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const inp = (field, val) => `<input class="td-input" data-stu="${i}" data-field="${field}" value="${escHtml(String(val||''))}" oninput="onInputChange(this)" placeholder="">`;
+
+    // S1: amu1 = pratya+pra+nond (max 10)
+    const any1 = ['vig1_pratya_s1','vig1_pra_s1','vig1_nond_s1','vig1_lek_s1','vig1_ant_s1'].some(h);
+    const amu1 = n(s.vig1_pratya_s1)+n(s.vig1_pra_s1)+n(s.vig1_nond_s1);
+    const ea   = n(s.vig1_lek_s1)+n(s.vig1_ant_s1);
+
+    // S2: amu2 = pratya+pra+nond (max 10)
+    const any2 = ['vig1_pratya_s2','vig1_pra_s2','vig1_nond_s2','vig1_lek_s2','vig1_ant_s2'].some(h);
+    const amu2 = n(s.vig1_pratya_s2)+n(s.vig1_pra_s2)+n(s.vig1_nond_s2);
+    const eb   = n(s.vig1_lek_s2)+n(s.vig1_ant_s2);
+
+    const varshik  = (any1?ea:0)+(any2?eb:0);
+    const sarasari = Math.round(varshik/2);
+    const anyAll   = any1||any2;
+    const pass     = anyAll && sarasari>=35;
+    const D = (v,a) => a ? v : '–';
+
+    tbody += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${inp('name', s.name)}</td>
+      <td>${inp('vig1_pratya_s1', s.vig1_pratya_s1)}</td>
+      <td>${inp('vig1_pra_s1',    s.vig1_pra_s1)}</td>
+      <td>${inp('vig1_nond_s1',   s.vig1_nond_s1)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="vig1_amu1_${i}">${D(amu1,any1)}</td>
+      <td>${inp('vig1_lek_s1',    s.vig1_lek_s1)}</td>
+      <td>${inp('vig1_ant_s1',    s.vig1_ant_s1)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="vig1_ea_${i}">${D(ea,any1)}</td>
+      <td>${inp('vig1_pratya_s2', s.vig1_pratya_s2)}</td>
+      <td>${inp('vig1_pra_s2',    s.vig1_pra_s2)}</td>
+      <td>${inp('vig1_nond_s2',   s.vig1_nond_s2)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="vig1_amu2_${i}">${D(amu2,any2)}</td>
+      <td>${inp('vig1_lek_s2',    s.vig1_lek_s2)}</td>
+      <td>${inp('vig1_ant_s2',    s.vig1_ant_s2)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="vig1_eb_${i}">${D(eb,any2)}</td>
+      <td class="auto-cell" style="background:#fff176;font-weight:900;font-size:13px;" id="vig1_var_${i}">${anyAll?varshik:'–'}</td>
+      <td class="auto-cell" style="background:#ffe082;font-weight:900;font-size:13px;" id="vig1_sar_${i}">${anyAll?sarasari:'–'}</td>
+      <td class="auto-cell" id="vig1_shr_${i}" style="font-weight:900;background:${anyAll?(pass?'#c8e6c9':'#ffcdd2'):'#f5f5f5'};color:${anyAll?(pass?'#1b5e20':'#c62828'):'#999'};">${anyAll?(pass?'उत्तीर्ण':'अनुत्तीर्ण'):'–'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `<div class="card">
+    <div class="card-header" style="background:linear-gradient(135deg,#1b5e20,#2e7d32);">
+      🔬 मूल्यमापन गुणनोंदवही &nbsp;|&nbsp; विषय : विज्ञान – १
+      <div class="card-header-right"><span class="save-status" id="ss_vig1">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap">
+    <table style="border-collapse:collapse;font-size:12px;min-width:1200px;">
+      <colgroup>
+        <col style="width:36px"><col style="width:130px">
+        <col style="width:38px"><col style="width:38px"><col style="width:38px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:38px"><col style="width:38px"><col style="width:38px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:52px"><col style="width:48px"><col style="width:70px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="3" style="border:2px solid #1b5e20;background:#1b5e20;color:#fff;">अ.क्र.</th>
+          <th rowspan="3" style="border:2px solid #1b5e20;background:#1b5e20;color:#fff;min-width:125px;">विद्यार्थ्याचे नाव</th>
+          <th colspan="4" style="border:2px solid #2e7d32;background:#2e7d32;color:#fff;">अंतर्गत मूल्यमापन प्रथम सत्र</th>
+          <th colspan="3" style="border:2px solid #1565c0;background:#1565c0;color:#fff;">प्रथम सत्र निकाल – अ</th>
+          <th colspan="4" style="border:2px solid #388e3c;background:#388e3c;color:#fff;">अंतर्गत मूल्यमापन द्वितीय सत्र</th>
+          <th colspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;">द्वितीय सत्र निकाल – ब</th>
+          <th colspan="3" style="border:2px solid #b71c1c;background:#b71c1c;color:#fff;">वार्षिक निकाल</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रात्यक्षिक<br>परीक्षा</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">नावडवही/<br>नोंद</th>
+          <th style="border:1px solid #2e7d32;background:#c8e6c9;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #1565c0;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (अ)</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रात्यक्षिक<br>परीक्षा</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">नावडवही/<br>नोंद</th>
+          <th style="border:1px solid #388e3c;background:#c8e6c9;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (ब)</th>
+          <th style="border:1px solid #e53935;background:#fff176;font-size:11px;font-weight:900;">एकूण<br>अ+ब</th>
+          <th style="border:1px solid #e53935;background:#ffe082;font-size:11px;font-weight:900;">सरासरी</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;font-size:11px;font-weight:900;">श्रेणी</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/६</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #2e7d32;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #1565c0;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/६</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #388e3c;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:10px;">उत्तीर्ण/<br>अनुत्तीर्ण</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>
+    </div></div></div>`;
+}
+
+
+// ===== VIGYAN-2 =====
+function buildVigyan2Tab() {
+  const el = document.getElementById('vigyan2');
+  if (!el) return;
+  let tbody = '';
+  for (let i = 0; i < NUM_STUDENTS; i++) {
+    const s = schoolData.students[i];
+    const h = (f) => s[f]!==''&&s[f]!==undefined&&s[f]!==null;
+    const inp = (field, val) => `<input class="td-input" data-stu="${i}" data-field="${field}" value="${escHtml(String(val||''))}" oninput="onInputChange(this)" placeholder="">`;
+
+    // S1: amu1 = pratya+pra+nond (max 10)
+    const any1 = ['vig2_pratya_s1','vig2_pra_s1','vig2_nond_s1','vig2_lek_s1','vig2_ant_s1'].some(h);
+    const amu1 = n(s.vig2_pratya_s1)+n(s.vig2_pra_s1)+n(s.vig2_nond_s1);
+    const ea   = n(s.vig2_lek_s1)+n(s.vig2_ant_s1);
+
+    // S2: amu2 = pratya+pra+nond (max 10)
+    const any2 = ['vig2_pratya_s2','vig2_pra_s2','vig2_nond_s2','vig2_lek_s2','vig2_ant_s2'].some(h);
+    const amu2 = n(s.vig2_pratya_s2)+n(s.vig2_pra_s2)+n(s.vig2_nond_s2);
+    const eb   = n(s.vig2_lek_s2)+n(s.vig2_ant_s2);
+
+    // Vigyan2 a+b
+    const vig2_ab = (any1?ea:0)+(any2?eb:0);
+    const anyVig2 = any1||any2;
+
+    // Vigyan1 values (for combined)
+    const vv1a = ['vig1_pratya_s1','vig1_pra_s1','vig1_nond_s1','vig1_lek_s1','vig1_ant_s1'].some(f=>s[f]!==''&&s[f]!==undefined&&s[f]!==null);
+    const vv1b = ['vig1_pratya_s2','vig1_pra_s2','vig1_nond_s2','vig1_lek_s2','vig1_ant_s2'].some(f=>s[f]!==''&&s[f]!==undefined&&s[f]!==null);
+    const vv1ea = n(s.vig1_lek_s1)+n(s.vig1_ant_s1);
+    const vv1eb = n(s.vig1_lek_s2)+n(s.vig1_ant_s2);
+    const vig1_ab = (vv1a?vv1ea:0)+(vv1b?vv1eb:0);
+
+    const anyAll   = anyVig2||(vv1a||vv1b);
+    const combined = vig1_ab+vig2_ab;   // /200
+    const sarasari = Math.round(combined/2); // /100
+    const pass     = anyAll && sarasari>=35;
+    const D = (v,a) => a ? v : '–';
+
+    tbody += `<tr>
+      <td class="cr-num">${i+1}</td>
+      <td>${inp('name', s.name)}</td>
+      <td>${inp('vig2_pratya_s1', s.vig2_pratya_s1)}</td>
+      <td>${inp('vig2_pra_s1',    s.vig2_pra_s1)}</td>
+      <td>${inp('vig2_nond_s1',   s.vig2_nond_s1)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="vig2_amu1_${i}">${D(amu1,any1)}</td>
+      <td>${inp('vig2_lek_s1',    s.vig2_lek_s1)}</td>
+      <td>${inp('vig2_ant_s1',    s.vig2_ant_s1)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="vig2_ea_${i}">${D(ea,any1)}</td>
+      <td>${inp('vig2_pratya_s2', s.vig2_pratya_s2)}</td>
+      <td>${inp('vig2_pra_s2',    s.vig2_pra_s2)}</td>
+      <td>${inp('vig2_nond_s2',   s.vig2_nond_s2)}</td>
+      <td class="auto-cell" style="background:#dceefb;" id="vig2_amu2_${i}">${D(amu2,any2)}</td>
+      <td>${inp('vig2_lek_s2',    s.vig2_lek_s2)}</td>
+      <td>${inp('vig2_ant_s2',    s.vig2_ant_s2)}</td>
+      <td class="auto-cell" style="background:#90caf9;font-weight:900;" id="vig2_eb_${i}">${D(eb,any2)}</td>
+      <td class="auto-cell" style="background:#ffe0b2;font-weight:900;font-size:12px;" id="vig2_ab_${i}">${anyVig2?vig2_ab:'–'}</td>
+      <td class="auto-cell" style="background:#ffcc80;font-weight:900;font-size:12px;" id="vig2_comb_${i}">${anyAll?combined:'–'}</td>
+      <td class="auto-cell" style="background:#fff176;font-weight:900;font-size:12px;" id="vig2_sar_${i}">${anyAll?sarasari:'–'}</td>
+      <td class="auto-cell" id="vig2_shr_${i}" style="font-weight:900;background:${anyAll?(pass?'#c8e6c9':'#ffcdd2'):'#f5f5f5'};color:${anyAll?(pass?'#1b5e20':'#c62828'):'#999'};">${anyAll?(pass?'उत्तीर्ण':'अनुत्तीर्ण'):'–'}</td>
+    </tr>`;
+  }
+
+  el.innerHTML = `<div class="card">
+    <div class="card-header" style="background:linear-gradient(135deg,#1b5e20,#388e3c);">
+      🔬 मूल्यमापन गुणनोंदवही &nbsp;|&nbsp; विषय : विज्ञान – २
+      <div class="card-header-right"><span class="save-status" id="ss_vig2">⏳ Unsaved</span></div>
+    </div>
+    <div class="card-body"><div class="tbl-wrap">
+    <table style="border-collapse:collapse;font-size:12px;min-width:1350px;">
+      <colgroup>
+        <col style="width:36px"><col style="width:130px">
+        <col style="width:38px"><col style="width:38px"><col style="width:38px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:38px"><col style="width:38px"><col style="width:38px"><col style="width:44px">
+        <col style="width:44px"><col style="width:44px"><col style="width:50px">
+        <col style="width:52px"><col style="width:58px"><col style="width:50px"><col style="width:68px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="3" style="border:2px solid #1b5e20;background:#1b5e20;color:#fff;">अ.क्र.</th>
+          <th rowspan="3" style="border:2px solid #1b5e20;background:#1b5e20;color:#fff;min-width:125px;">विद्यार्थ्याचे नाव</th>
+          <th colspan="4" style="border:2px solid #2e7d32;background:#2e7d32;color:#fff;">अंतर्गत मूल्यमापन प्रथम सत्र</th>
+          <th colspan="3" style="border:2px solid #1565c0;background:#1565c0;color:#fff;">प्रथम सत्र निकाल – अ</th>
+          <th colspan="4" style="border:2px solid #388e3c;background:#388e3c;color:#fff;">अंतर्गत मूल्यमापन द्वितीय सत्र</th>
+          <th colspan="3" style="border:2px solid #1a237e;background:#1a237e;color:#fff;">द्वितीय सत्र निकाल – ब</th>
+          <th colspan="4" style="border:2px solid #b71c1c;background:#b71c1c;color:#fff;">निकाल</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रात्यक्षिक<br>परीक्षा</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">ए.नोंद<br>वही</th>
+          <th style="border:1px solid #2e7d32;background:#c8e6c9;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #1565c0;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (अ)</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रात्यक्षिक<br>परीक्षा</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">प्रा.परीक्षा<br>बहुप.</th>
+          <th style="border:1px solid #a5d6a7;background:#e8f5e9;font-size:11px;">ए.नोंद<br>वही</th>
+          <th style="border:1px solid #388e3c;background:#c8e6c9;font-size:11px;font-weight:900;">एकूण<br>अ.मू.मा.</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">लेखी<br>गुण</th>
+          <th style="border:1px solid #90caf9;background:#e8eaf6;font-size:11px;">अंतर्गत<br>मूल्यमापन</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;font-size:11px;font-weight:900;">एकूण<br>गुण (ब)</th>
+          <th style="border:1px solid #e53935;background:#ffe0b2;font-size:11px;font-weight:900;">विज्ञान-२<br>अ+ब</th>
+          <th style="border:1px solid #e53935;background:#ffcc80;font-size:11px;font-weight:900;">एकूण<br>वि-१+वि-२</th>
+          <th style="border:1px solid #e53935;background:#fff176;font-size:11px;font-weight:900;">सरासरी</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;font-size:11px;font-weight:900;">श्रेणी</th>
+        </tr>
+        <tr>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/६</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #2e7d32;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #1565c0;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/६</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/२</th>
+          <th style="border:1px solid #388e3c;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:11px;">/१०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/४०</th>
+          <th style="border:1px solid #ccc;background:#fafafa;color:#666;font-size:11px;">/१०</th>
+          <th style="border:1px solid #1a237e;background:#90caf9;color:#0d47a1;font-weight:900;font-size:12px;">/५०</th>
+          <th style="border:1px solid #e53935;background:#fff3e0;color:#e65100;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#fff3e0;color:#e65100;font-weight:900;font-size:12px;">/२००</th>
+          <th style="border:1px solid #e53935;background:#fff9c4;color:#f57f17;font-weight:900;font-size:12px;">/१००</th>
+          <th style="border:1px solid #e53935;background:#c8e6c9;color:#1b5e20;font-weight:900;font-size:10px;">उत्तीर्ण/<br>अनुत्तीर्ण</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>
+    </div></div></div>`;
+}
+</script>
+
+<!-- Footer matching screenshot -->
+<div style="text-align:center;padding:14px;background:white;border-top:1px solid #e0e4f0;font-size:12px;color:#6b7280;margin-top:10px;">
+  © महाराणा प्रताप विद्यालय | इ. ९ वी वार्षिक निकाल पत्रक २०१९-२० | बृहन्मुंबई महानगरपालिका - शिक्षण खाते
+</div>
+</body>
+</html>
